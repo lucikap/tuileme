@@ -156,12 +156,15 @@
   <img src="docs/screenshots/10-phone-confirmed.png" width="240" alt="确认推送">
   <img src="docs/screenshots/11-celebration.png" width="240" alt="祝贺页">
   <img src="docs/screenshots/12-settings.png" width="240" alt="设置-我的座驾">
-  <img src="docs/screenshots/13-settings-version-qa.png" width="240" alt="设置-v1.1.0 与 QA 调试卡（仅 debug）">
+  <img src="docs/screenshots/13-settings-version-qa.png" width="240" alt="设置 v1.2.0：应用更新（已是最新）与 QA 调试卡（仅 debug）">
+  <img src="docs/screenshots/17-update-dialog.png" width="240" alt="发现新版本弹窗（临时测试 Release，验证后已删除）">
 </p>
 <p>
   <img src="docs/screenshots/14-donation.png" width="240" alt="赞赏码大图">
   <img src="docs/screenshots/15-icon-v2-preview.png" width="360" alt="图标 V2 全套预览">
 </p>
+
+> 更新截图说明：`13` 是 v1.2.0 debug 设置页（直接启动设置，未绑车所以「我的座驾」为空；正式使用会显示已绑车辆）；`17` 用临时 `v1.2.1` Release 触发「发现新版本」，验证完已删除该 Release/tag，线上 latest 仍是 `v1.2.0`。无真实 VIN。
 
 ### 车机版
 
@@ -343,12 +346,13 @@ apps/tuileme/
 
 完整验证记录见 [docs/QA_REPORT.md](docs/QA_REPORT.md)。摘要：
 
-- ✅ **97 条单测全部通过**（7 类，0 失败/0 错误）；两个 release 构建成功，v2 签名验证通过，版本 `1.1.0`。
+- ✅ **105 条单测全部通过**（8 类，0 失败/0 错误）；两个 release 构建成功，v2 签名验证通过，版本 `1.2.0`；公开仓库与 Release `v1.2.0` 已发布（双 APK、赞赏码、SHA256SUMS）。
 - ✅ 手机 debug 端到端（模拟器 1080×2400 / 420dpi）：协议 → EyePick（B 弹窗逐字/表情动效 + C 路径）→ 合成 VIN 绑车（海豹06 DM / 秦L DM 等）→ 第二批倒计时 8.7%、10 天窗口文案 → 第一批「已排队」向上计时 → 翻页录制/GIF → 设置 v1.1.0 → QA 模拟确认 → 祝贺页 → 蓝态 Dashboard。
+- ✅ **应用内更新实测（v1.2.0 手机 debug）**：设置自动检查真实公开 API → `已是最新版本 v1.2.0`（`13-settings-version-qa.png`）；临时发布 `v1.2.1` 测试 Release 后手动检查 → 弹窗「发现新版本 v1.2.1」+ 临时更新说明（`17-update-dialog.png`）；点「前往浏览器下载」成功拉起 Chrome（首次运行页）；验证后临时 Release 与 tag 已删除，公开 latest 已恢复为 `v1.2.0`。Car 端更新检查共用同一设置页与 `UpdateChecker`，编译通过；未在车机实测浏览器下载。
 - ✅ 车机 debug（1920×1080 / 240dpi，1280×720dp）：协议 → 眼别选择（横屏两卡）→ B 弹窗 → C → 合成 VIN 绑车 → 核对 → 可选权限/悬浮窗引导 → 重启后进入主控台，实测到新日期/新文案/翻页中间帧 + 琥珀悬浮窗；悬浮窗开关在等待态下显示 checked。
 - ✅ 真实接口：用你提供的测试 VIN 实测到 `V1.4.0 @ 2026-10-19` 旧版本；腾势/方程豹域名返回成功；这些实测 VIN 不在交付物中复述。合成 VIN 不参与真实查询断言。
-- ⚠️ **车机确认蓝闪 / 开机自启 / 车机祝贺**：v1.0.0 上一轮已在模拟器验收；本轮改动集中在翻页、日期、文案与眼别彩蛋，编译与 97 条单测通过，但最终包在车机模拟器上**未重跑**蓝闪/自启（模拟器多次崩溃），`26-car-overlay-blue.png` 是上一轮证据。车机确认判定与悬浮窗逻辑由 core 单测 + 编译 + 代码审阅覆盖。
-- ⚠️ **Release 端到端**：本轮 release 完成 clean 构建、签名、版本/权限/图标资源核对、包内扫描（无真实 VIN、无旧日期）；界面全流程用 debug 包验收。release 的 QA 隐藏由 `BuildConfig.DEBUG` 控制（代码核对；上一轮同分支已 UI 实测）。未在真机安装 v1.1.0。
+- ⚠️ **车机确认蓝闪 / 开机自启 / 车机祝贺**：v1.0.0 上一轮已在模拟器验收；v1.1/v1.2 改动后编译与 105 条单测通过，但最终包在车机模拟器上**未重跑**蓝闪/自启（模拟器多次崩溃），`26-car-overlay-blue.png` 是上一轮证据。车机确认判定与悬浮窗逻辑由 core 单测 + 编译 + 代码审阅覆盖。
+- ⚠️ **Release 端到端**：v1.2.0 release 完成构建、签名、版本/权限/图标资源核对、包内扫描（无真实 VIN、无旧日期/旧仓库 URL）；应用内更新 UI 用 debug 包实测，release 未再安装走一遍；release 的 QA 隐藏由 `BuildConfig.DEBUG` 控制（代码核对；上一轮同分支已 UI 实测）。本轮未在真机安装 v1.2.0（真机上仍是旧 v1.0.0，见 QA 过程事故说明）。
 - ⚠️ 真实新 OTA 的确认/祝贺：测试 VIN 返回旧版本，真实确认路径由 23 条判定 + 25 条 API + 18 条仓库单测覆盖；界面确认态/祝贺/蓝态用 debug 模拟（`push_time = max(now, planAt)`）验证。真实环境只需满足 `push_time > planAt - 10 天` 即走同一路径。
 - ⚠️ 计划日为每月 25 日估算（第二/三批），非官方精确时间；第一批 `2026-12-27` 为官方已开启。
 - ⚠️ 没有真实比亚迪车机硬件；车机布局/悬浮窗在 Android 15 模拟器验证。不同车机厂商对自启动/后台/悬浮窗的管家策略可能不同，应用已做提示与入口，但无法保证每家都放行。
@@ -361,9 +365,25 @@ apps/tuileme/
 ## 九、作者与致谢
 
 - 创意、产品与实现：**Brukamen / 布鲁卡门**（独立非官方粉丝项目）
+- GitHub：[lucikap/tuileme](https://github.com/lucikap/tuileme)（公开仓库；作者昵称 Brukamen）
 - 字体：Barlow Condensed（SIL Open Font License 1.1，见 [docs/FONT_LICENSE_OFL.txt](docs/FONT_LICENSE_OFL.txt)）
-- 赞赏码：用户提供的原始图片，原样保留；赞赏完全自愿，不解锁功能，不影响任何查询/推送结果。
+- 赞赏码：用户提供的原始图片，原样保留并公开在 [docs/donation-qr.png](docs/donation-qr.png) 与 [docs/DONATION.md](docs/DONATION.md)；赞赏完全自愿，不解锁功能，不影响任何查询/推送结果。
 - 表情素材：用户提供的笑哭/指人/小丑图片，原图保留在 `res/drawable-nodpi/eye_b_clown.png`，应用只叠加摇摆/弹跳位移动画。
 - 特别声明：本应用与比亚迪及其关联公司、经销商无任何关联、合作或授权；不使用官方 Logo 与官方素材；界面中的「天神之眼 C / 城市领航（视觉版）」仅用于说明适用车型与升级内容。
+
+---
+
+## 十、GitHub 与赞赏
+
+<p>
+  <img src="docs/donation-qr.png" width="260" alt="Brukamen 的赞赏码">
+</p>
+
+- **仓库**：[https://github.com/lucikap/tuileme](https://github.com/lucikap/tuileme)（`main` 分支；`v1.2.0` tag）
+- **下载**：[Releases · v1.2.0](https://github.com/lucikap/tuileme/releases/tag/v1.2.0) · [最新 Release](https://github.com/lucikap/tuileme/releases/latest)
+- **Release 资产**：`tuileme-phone-v1.2.0.apk`、`tuileme-car-v1.2.0.apk`、`SHA256SUMS.txt`、`tuileme-donation-qr.png`
+- **赞赏页**：[docs/DONATION.md](docs/DONATION.md)（也发布在 GitHub 仓库与 Release 资产中）
+- 赞赏二维码与 App 内使用同一张原图，逐字节一致（MD5 `684a188b336166dc0fa88f6eaf9cdb01`）。**赞赏完全自愿，不解锁功能，不影响 OTA 推送结果，也不会让官方早一秒推送。** 扫码前请确认收款方为 **Brukamen / 布鲁卡门**；量力而行。
+- 反馈：欢迎在 GitHub Issues 提车型批次变化、车机显示问题或更新检查异常（请勿在 Issue 里贴完整 VIN）。
 
 **愿你今天不用再点开这个 App —— 因为已经推了。**
