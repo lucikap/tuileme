@@ -9,20 +9,31 @@
 
 ---
 
-## 一、先看交付物（v1.1.0）
+## 一、先看交付物（v1.2.0）
 
 | 文件 | 说明 | 大小 | SHA-256 |
 | --- | --- | --- | --- |
-| [tuileme-phone-v1.1.0.apk](dist/tuileme-phone-v1.1.0.apk) | 手机版，`com.androidlab.tuileme.phone`，竖屏 | 2,748,195 B | `807F8A6C5B248A7C506E3645FCCD0FDB2DEB3475D6EE72F8BD537201157E6A07` |
-| [tuileme-car-v1.1.0.apk](dist/tuileme-car-v1.1.0.apk) | 车机版，`com.androidlab.tuileme.car`，横屏主控台 + 可选悬浮窗/自启动 | 2,771,691 B | `31C4F1B22A5AC0F25E7D1ED7045A4116D3D117035D5BBF3BA63401BC1DC6BC74` |
+| [tuileme-phone-v1.2.0.apk](dist/tuileme-phone-v1.2.0.apk) | 手机版，`com.androidlab.tuileme.phone`，竖屏 | 2,758,691 B | `EA2794EF0910010393C16EDE9D87101E53D990C41D67891BED8CB206C0F879E6` |
+| [tuileme-car-v1.2.0.apk](dist/tuileme-car-v1.2.0.apk) | 车机版，`com.androidlab.tuileme.car`，横屏主控台 + 可选悬浮窗/自启动 | 2,783,091 B | `A98C065D84880901BD6492DA225615013DF9FA36FA95913BC17E1CC7733BB59B` |
 
-- 版本 `1.1.0`（versionCode 2）；最低 Android 8.0（API 26），target/compile SDK 35；已签名（APK Signature Scheme v2），可直接 `adb install` 或拷进手机/车机安装。
+- 版本 `1.2.0`（versionCode 3）；最低 Android 8.0（API 26），target/compile SDK 35；已签名（APK Signature Scheme v2），可直接 `adb install` 或拷进手机/车机安装。
 - 校验和：[dist/SHA256SUMS.txt](dist/SHA256SUMS.txt)。两个包是同一套代码的 `phone` / `car` 两个 product flavor，**互不覆盖**，同一台设备可同时装。
+- **GitHub 仓库**：[lucikap/tuileme](https://github.com/lucikap/tuileme) · **Releases**：[最新版本 / 历史版本](https://github.com/lucikap/tuileme/releases/latest) · **赞赏码**：[docs/DONATION.md](docs/DONATION.md)（[原图](docs/donation-qr.png)）
+- **应用内更新**：设置 → 关于 → **应用更新**；自动/手动检查 GitHub Releases，发现对应 flavor 的新版本就提示，并可「前往浏览器下载」。
 - 正式包隐藏 QA 调试卡（`settingsQaCard` 在 release 中 `GONE`，模拟入口有 `BuildConfig.DEBUG` 守卫）；想体验「模拟收到新 OTA」请安装 debug 版（见下文）。
 - **车机版面向横屏车机，建议屏幕高度 ≥ 600dp（基准 1280×720dp 及以上）**；手机请安装手机版。
 - 发布签名使用工作区自带的 AndroidLab 开发密钥（`CN=AndroidLab`）。如果要公开分发/上架，请换成你自己的正式签名密钥重新打包。
 
-### 这一版（v1.1.0）改了什么
+### 版本记录
+
+**v1.2.0（当前）**
+
+1. **应用内更新入口**：设置 → 关于 → 应用更新。打开设置时自动检查一次 GitHub Releases，也可手动「检查更新」；有对应 flavor 的新 APK 时弹出「发现新版本 vX.Y.Z」并展示更新说明，点「前往浏览器下载」用系统浏览器打开 GitHub 下载地址。已是最新/检查失败都有明确状态，不阻塞原功能，不需要 GitHub token。
+2. **GitHub 发布与版本管理**：项目独立 git 仓库，`main` 分支 + `v1.2.0` tag + GitHub Release（双 APK + 赞赏码 + SHA-256 校验）；首个 commit 为 v1.1.0 基线，后续功能提交单独可回溯。
+3. **赞赏码公开**：原始赞赏码原图逐字节发布到 [docs/donation-qr.png](docs/donation-qr.png) 与 [docs/DONATION.md](docs/DONATION.md)；GitHub Release 资产中也附带一份。赞赏完全自愿。
+4. 新增 `UpdateChecker` 及 8 条单测（共 105 条）；`UpdateCheckerTest` 覆盖语义化版本比较、phone/car 资产选择、缺少资产时回退 Release 页、同版本/旧版本、坏 JSON、网络失败与 API 地址。
+
+**v1.1.0**
 
 1. **倒计时上下翻页**：天/时/分/秒、车机主控台与悬浮窗都接入自绘 `RollingNumberView`；数字像翻页牌一样上下滚动并带一点回弹。毫秒仍逐毫秒 snap，方便读清。
 2. **每月 25 日 + 提前 10 天窗口**：第二/三批计划日改为 `2027-01-25`、`2027-02-25`；计划日前不足 10 天的提前推送也算新版本（边界见下文）。
@@ -94,11 +105,21 @@
 ### 5. 设置与赞赏码
 
 - 我的座驾卡（车型、批次、计划时刻、VIN 脱敏/显示完整、绑定日期、编辑/解绑）。
-- 自动查询开关 + 周期分段；减少动效开关；关于与数据来源声明；协议回顾；车机专属区。
+- 自动查询开关 + 周期分段；减少动效开关；应用更新；关于与数据来源声明；协议回顾；车机专属区。
 - **我的个人赞赏码**：设置页展示原始赞赏码缩略图，点击进入大图页；原图逐字节保留（`ic_donation_qr.png`，md5 `684a188b336166dc0fa88f6eaf9cdb01`）；支持长按保存到相册（Android 10+ 写入 `Pictures/Tuileme`，Android 8/9 提示截图）。
 - 文案写清楚：**赞赏完全自愿，不解锁功能，不影响推送结果**；也不会让 OTA 早一秒推送。作者：**Brukamen / 布鲁卡门**。
 
-### 6. 新图标 V2「BYD × OTA」
+### 6. 应用内更新（GitHub Releases）
+
+- **入口**：设置 → 关于 → **应用更新**。显示当前版本、检查状态与操作按钮；打开设置时自动检查一次，也可手动点「检查更新」重试。
+- **数据源**：公开只读的 GitHub Releases API：`https://api.github.com/repos/lucikap/tuileme/releases/latest`，无需 token；不收集任何设备信息。
+- **版本比较**：读取 `tag_name`（如 `v1.2.0`）与当前 `BuildConfig.VERSION_NAME`（`-debug` 后缀忽略），按数字段比较（`1.10.0 > 1.9.0`）。
+- **对应 flavor 资产**：手机版找 `tuileme-phone-*.apk`，车机版找 `tuileme-car-*.apk`；若该 Release 没有本端资产，回退到 Release 页面。
+- **提示**：发现新版本时弹窗「发现新版本 vX.Y.Z」，展示 GitHub Release 的更新说明；按钮「**前往浏览器下载**」用 `ACTION_VIEW` 打开 GitHub 资产下载链接（系统浏览器 / 车机浏览器），「稍后再说」关闭。**不在应用内静默下载/安装 APK。**
+- **状态**：检查中 / 已是最新版本 / 发现新版本 / 检查失败（可重试）；失败不阻塞原功能，也不影响倒计时与 OTA 查询。
+- **未来发版约定**：改 `app/build.gradle.kts` 的 versionCode/versionName → 构建 release → GitHub Release 用 tag `vX.Y.Z`，上传 `tuileme-phone-vX.Y.Z.apk` 与 `tuileme-car-vX.Y.Z.apk`。App 端常量集中在 `data/UpdateChecker.kt`（`lucikap/tuileme`）。
+
+### 7. 新图标 V2「BYD × OTA」
 
 - 顶部**电光蓝 BYD 胶囊**（原创排版字标，深墨 Barlow Condensed ExtraBold）→ 中央超大 **OTA**（暖白→琥珀渐变）→ **琥珀雷达环**（自蓝点顺时针 sweep 渐隐）→ 底部 **↑↓ 翻页箭头** → 右上环上**电光蓝推送点**；深墨底 + 琥珀左中光 + 蓝右上冷光。
 - 与旧版「推」字构图明显不同；不使用比亚迪官方红色椭圆 Logo，属于粉丝原创设计。
@@ -243,7 +264,7 @@ cd D:\Androidcodingdir
 . .\scripts\env.ps1
 cd apps\tuileme
 
-# 单元测试（97 条，纯 JVM）
+# 单元测试（105 条，纯 JVM）
 .\gradlew.bat :app:testPhoneDebugUnitTest --console=plain
 
 # 构建手机/车机正式包（R8 + 资源压缩 + 开发密钥签名）
@@ -258,7 +279,7 @@ cd apps\tuileme
 - 正式包：`app/build/outputs/apk/phone/release/app-phone-release.apk`、`app/build/outputs/apk/car/release/app-car-release.apk`；`dist/` 是它们的拷贝。
 - Debug：`app/build/outputs/apk/phone/debug/app-phone-debug.apk`、`app/build/outputs/apk/car/debug/app-car-debug.apk`；包名带 `.debug`，可与正式包共存。
 
-**单元测试 97 / 97 通过**：7 个测试类（车型目录 14、判定/进度 23、VIN 4、记录编解码 5、API 解析/重试/请求头 25、仓库状态机 18、Store 8）。本轮从 94 条增加到 97 条，新增/强化三批 10 天窗口毫秒边界、提前确认粘性、真实旧记录对三批均旧、提前确认进度 100% 等。
+**单元测试 105 / 105 通过**：8 个测试类（车型目录 14、判定/进度 23、VIN 4、记录编解码 5、API 解析/重试/请求头 25、仓库状态机 18、Store 8、**更新检查 8**）。v1.1.0 从 94 条增加到 97 条（三批 10 天窗口毫秒边界、提前确认粘性、真实旧记录对三批均旧、提前确认进度 100%）；v1.2.0 加入 `UpdateCheckerTest` 8 条（语义化版本比较、phone/car 资产选择、缺少资产回退 Release 页、同版本/旧版本、坏 JSON、网络失败、API 地址）。
 
 调试彩蛋（仅 debug）：设置页最下方 QA 调试卡 →「模拟收到新 OTA」/「重置为等待中（清除确认/缓存）」。模拟记录会写入 `V1.5.0`，`push_time = max(now, 计划时刻)`，因此第二/三批也能验证蓝态与祝贺。正式包中该卡为 `GONE` 且模拟方法有 `if (!BuildConfig.DEBUG) return` 守卫；release 不展示（本轮 release 静态核对 + 上一轮同分支 UI 实测；见 QA）。
 
@@ -270,6 +291,7 @@ cd apps\tuileme
 apps/tuileme/
 ├─ app/src/main/java/com/androidlab/tuileme/
 │  ├─ data/       车型目录、真实 OTA API、判定/进度、Repository、AppStore、OtaStateBus…
+│  │              UpdateChecker.kt 为 GitHub Releases 更新检查（纯 JVM 可测）
 │  ├─ ui/         手机/车机主控台、协议门、眼别彩蛋、绑车、设置、赞赏码、祝贺页、自绘控件
 │  │              （widgets/RollingNumberView.kt 为共享上下翻页数字 View）
 │  ├─ service/    车机值守：MonitorController、OtaMonitorService、OverlayController、BootReceiver
@@ -283,8 +305,8 @@ apps/tuileme/
 │  ├─ raw/agreement.txt
 │  └─ values*/    深色设计令牌、各模块文案/样式
 ├─ app/src/car/AndroidManifest.xml   仅 car flavor 合并：悬浮窗/开机广播/前台服务
-├─ app/src/test/  97 条 JVM 单测
-├─ docs/          API 笔记、设计系统、协议、QA 报告、截图、动效演示、字体许可
+├─ app/src/test/  105 条 JVM 单测
+├─ docs/          API 笔记、设计系统、协议、QA 报告、截图、动效演示、字体许可、DONATION.md + donation-qr.png
 └─ dist/          手机版/车机版正式 APK + 校验和
 ```
 

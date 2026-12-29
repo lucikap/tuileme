@@ -3,6 +3,7 @@ package com.androidlab.tuileme.ui
 import android.Manifest
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -15,6 +16,8 @@ import com.androidlab.tuileme.BuildConfig
 import com.androidlab.tuileme.R
 import com.androidlab.tuileme.data.Batch
 import com.androidlab.tuileme.data.OtaRepository
+import com.androidlab.tuileme.data.UpdateCheckResult
+import com.androidlab.tuileme.data.UpdateChecker
 import com.androidlab.tuileme.data.VehicleCatalog
 import com.androidlab.tuileme.data.VinValidator
 import com.androidlab.tuileme.databinding.ActivitySettingsBinding
@@ -22,8 +25,10 @@ import com.androidlab.tuileme.service.MonitorController
 import com.androidlab.tuileme.util.PermissionUtil
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -53,6 +58,8 @@ class SettingsActivity : BaseActivity() {
     private var showFullVin = false
     private var lastRenderedVin: String? = null
     private var statusRefreshJob: Job? = null
+    private var updateCheckJob: Job? = null
+    private var updateDialogShown = false
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -84,6 +91,7 @@ class SettingsActivity : BaseActivity() {
 
         setupListeners()
         renderVersion()
+        checkForUpdates(manual = false)
     }
 
     override fun onResume() {
@@ -209,6 +217,7 @@ class SettingsActivity : BaseActivity() {
                     .putExtra(AgreementActivity.EXTRA_REVIEW_ONLY, true)
             )
         }
+        binding.settingsUpdateRow.setOnClickListener { checkForUpdates(manual = true) }
 
         binding.settingsQrCard.setOnClickListener { openDonation() }
         binding.settingsDonationButton.setOnClickListener { openDonation() }
@@ -515,11 +524,100 @@ class SettingsActivity : BaseActivity() {
     private fun renderVersion() {
         binding.settingsVersion.text =
             getString(R.string.settings_version_format, displayVersion())
+        binding.tvUpdateStatus.text = getString(R.string.settings_update_idle, displayVersion())
     }
 
     /** 去掉 debug 构建的 "-debug" 后缀，避免截图露出 debug。 */
     private fun displayVersion(): String =
-        BuildConfig.VERSION_NAME.substringBefore("-").ifBlank { "1.1.0" }
+        BuildConfig.VERSION_NAME.substringBefore("-").ifBlank { "1.2.0" }
+
+    // ==================== 应用更新（GitHub Releases） ====================
+
+    /**
+     * 打开设置时静默检查；发现对应 flavor 的新版本就弹窗提示。
+     * 手动点击会重复检查；网络失败不打扰，只更新状态文案。
+     */
+    private fun checkForUpdates(manual: Boolean) {
+        if (updateCheckJob?.isActive == true) return
+        binding.settingsUpdateRow.isEnabled = false
+        binding.tvUpdateAction.text = getString(R.string.settings_update_action_checking)
+        binding.tvUpdateStatus.text = getString(R.string.settings_update_checking)
+        updateCheckJob = lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                UpdateChecker.check(BuildConfig.VERSION_NAME, BuildConfig.IS_CAR)
+            }
+            if (isFinishing || isDestroyed) return@launch
+            binding.settingsUpdateRow.isEnabled = true
+            binding.tvUpdateAction.text = getString(R.string.settings_update_action)
+            when (result) {
+                is UpdateCheckResult.Newer -> {
+                    binding.tvUpdateStatus.text =
+                        getString(R.string.settings_update_newer, result.release.versionName)
+                    if (manual || !updateDialogShown) {
+                        updateDialogShown = true
+                        showUpdateDialog(result.currentVersion, result.release)
+                    }
+                }
+
+                is UpdateCheckResult.UpToDate -> {
+                    binding.tvUpdateStatus.text =
+                        getString(R.string.settings_update_latest, result.latestVersion)
+                    if (manual) {
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            getString(R.string.settings_update_latest_toast, result.latestVersion),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                }
+
+                is UpdateCheckResult.Failure -> {
+                    binding.tvUpdateStatus.text = getString(R.string.settings_update_error)
+                    if (manual) {
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            R.string.settings_update_failed_toast,
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun showUpdateDialog(currentVersion: String, release: com.androidlab.tuileme.data.AppRelease) {
+        val notes = release.releaseNotes.take(700)
+            .ifBlank { getString(R.string.settings_update_notes_empty) }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.settings_update_dialog_title, release.versionName))
+            .setMessage(
+                getString(
+                    R.string.settings_update_dialog_message,
+                    currentVersion,
+                    release.versionName,
+                    notes,
+                )
+            )
+            .setPositiveButton(R.string.settings_update_download) { _, _ ->
+                openReleaseInBrowser(release)
+            }
+            .setNegativeButton(R.string.settings_update_later, null)
+            .show()
+    }
+
+    private fun openReleaseInBrowser(release: com.androidlab.tuileme.data.AppRelease) {
+        val url = release.downloadUrl.ifBlank { release.htmlUrl }
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+            addCategory(Intent.CATEGORY_BROWSABLE)
+        }
+        runCatching { startActivity(intent) }.onFailure {
+            Toast.makeText(
+                this,
+                getString(R.string.settings_update_no_browser, url),
+                Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
 
     private fun simulateNewOta() {
         if (!BuildConfig.DEBUG) return
