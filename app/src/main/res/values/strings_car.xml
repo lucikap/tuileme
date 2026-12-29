@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ 顶栏 ============ -->
+    <string name="car_kicker">OTA PUSH RADAR / 车机版</string>
+    <string name="car_wordmark_dot">.</string>
+    <string name="car_batch_pill_open">第 %1$d 批 · 已于 %2$s 开闸</string>
+    <string name="car_batch_pill_plan">第 %1$d 批 · 预计 %2$s 开闸</string>
+    <string name="car_batch_pill_plan_est">第 %1$d 批 · 预计 %2$s 开闸（按 25 日估算）</string>
+    <string name="car_status_watch">值守中</string>
+    <string name="car_status_local">本地查询</string>
+    <string name="car_status_manual">手动模式</string>
+    <string name="car_settings_cd">打开设置</string>
+
+    <!-- ============ 左栏 ============ -->
+    <string name="car_model_kicker">天神之眼 C · 城市领航（视觉版）</string>
+    <string name="car_brand_batch">%1$s · 第 %2$d 批</string>
+    <string name="car_vin">VIN · %1$s</string>
+    <string name="car_state_waiting">等待推送中</string>
+    <string name="car_state_window">预计窗口已到 · 排队中</string>
+    <string name="car_state_confirmed">已推送 · 城市领航已就绪</string>
+    <string name="car_state_error">网络异常 · 稍后自动重试</string>
+    <string name="car_refresh">刷新推送状态</string>
+    <string name="car_refreshing">正在替你去官方门口张望…</string>
+    <string name="car_refresh_cd">刷新推送状态</string>
+    <string name="car_refresh_cd_loading">正在查询，请稍候</string>
+    <string name="car_auto_service">车机值守中 · 每 %1$d 秒自动询问</string>
+    <string name="car_auto_service_off">车机值守中 · 自动查询已关闭 · 点我手动问问</string>
+    <string name="car_auto_off">自动查询已关闭 · 点我手动问问</string>
+    <string name="car_auto_local">下次自动刷新 %1$s 后 · 每 %2$d 秒</string>
+    <string name="car_auto_local_loading">正在自动询问 · 每 %1$d 秒</string>
+    <string name="car_auto_soon">马上自动询问 · 每 %1$d 秒</string>
+    <string name="car_auto_cd">%1$s，点按可手动刷新</string>
+    <string name="car_query_count">已询问 %1$d 次 · 玄学 +%2$d</string>
+    <string name="car_footer_notice">非官方粉丝作品 · 数据来自公开 OTA 查询接口 · 不构成推送承诺</string>
+    <string name="car_radar_kicker">PUSH RADAR · LIVE</string>
+    <string name="car_radar_sector">SECTOR C</string>
+    <string name="car_radar_cd">推送雷达装饰：扫描官方 OTA 信号</string>
+
+    <!-- ============ Hero 倒计时 ============ -->
+    <string name="car_hero_label_waiting">距离预计开闸还有</string>
+    <string name="car_hero_label_window">预计窗口已到 · 已排队等待</string>
+    <string name="car_hero_label_confirmed">已确认推送</string>
+    <string name="car_hero_sub_waiting_est">预计开闸 %1$s 00:00 · 第 %2$d 批 · 按每月 25 日 00:00 估算（非官方）</string>
+    <string name="car_hero_sub_waiting_fixed">计划开闸 %1$s 00:00 · 第 %2$d 批 · 以官方为准</string>
+    <string name="car_hero_sub_window_est">自 %1$s 00:00 起已等待 · 第 %2$d 批 · 按每月 25 日 00:00 估算（非官方）</string>
+    <string name="car_hero_sub_window_fixed">自 %1$s 00:00 起已等待 · 第 %2$d 批 · 以官方为准</string>
+    <string name="car_hero_sub_confirmed">官方已确认 · 玄学退休，等待结束</string>
+    <string name="car_hero_code_wait">RADAR / 01</string>
+    <string name="car_hero_code_confirmed">STATUS / CONFIRMED</string>
+    <string name="car_unit_day">天</string>
+    <string name="car_unit_hour">时</string>
+    <string name="car_unit_minute">分</string>
+    <string name="car_unit_second">秒</string>
+    <string name="car_unit_ms">毫秒</string>
+    <string name="car_ms_caption">官方不按毫秒走\n仪式感必须到</string>
+    <string name="car_confirmed_title">推了！！！城市领航已就绪</string>
+    <string name="car_confirmed_version_unit">官方确认版本</string>
+    <string name="car_confirmed_push_time">推送时间 · %1$s</string>
+    <string name="car_confirmed_push_time_unknown">推送时间 · 官方未给出</string>
+    <string name="car_confirmed_content_empty">官方没有附带更多说明，以官方通知为准。</string>
+    <string name="car_new_version_fallback">新版本</string>
+
+    <!-- ============ 进度 ============ -->
+    <string name="car_progress_label">等待进度 · 玄学版</string>
+    <string name="car_progress_percent">%.1f%%</string>
+    <string name="car_progress_caption">距预计开闸越近越满，99%% 封顶；官方确认才给 100%%</string>
+    <string name="car_progress_cd">等待进度 %1$s，99%% 封顶；官方确认才给 100%%</string>
+
+    <!-- ============ 官方回执 / 结果 ============ -->
+    <string name="car_result_kicker">官方回执 · OFFICIAL RETURN</string>
+    <string name="car_no_record_title">还没问过官方，先点一次刷新</string>
+    <string name="car_no_record_body">官方门口还没去张望过，刷新一下才知道排到哪了。</string>
+    <string name="car_loading_title">正在替你去官方门口张望…</string>
+    <string name="car_loading_body">官方门口人多，稍等几秒。</string>
+    <string name="car_no_update_title">官方目前：还没轮到你</string>
+    <string name="car_no_update_body_both">「%1$s」%2$s</string>
+    <string name="car_no_update_body_title">「%1$s」</string>
+    <string name="car_no_update_body_content">%1$s</string>
+    <string name="car_no_update_fallback">官方没有给出更多说明，稍后会自动再问。</string>
+    <string name="car_old_title">查到旧版本 %1$s · 提前满 10 天 · 不算推送</string>
+    <string name="car_old_body">推送时间 %1$s，比本批计划日 %2$s 早 10 天或以上 → 不算推送。继续等本批新版本。</string>
+    <string name="car_old_version_fallback">旧版本</string>
+    <string name="car_old_push_time_unknown">未知</string>
+    <string name="car_unverifiable_title">查到一条日期不明的升级记录 · 按未推送处理</string>
+    <string name="car_unverifiable_body">官方返回了升级记录，但推送时间缺失或无法识别；保守按未推送处理，不会庆祝。</string>
+    <string name="car_error_title">这次没问到官方</string>
+    <string name="car_error_msg">官方门口没应声：%1$s</string>
+    <string name="car_error_retry_auto">稍后会自动重试，也可以再点一次刷新。</string>
+    <string name="car_error_retry_manual">自动查询已关闭，可以再点一次刷新；或到设置里重新打开自动查询。</string>
+    <string name="car_error_fallback">网络开小差了，官方门口没应声。</string>
+    <string name="car_confirmed_box_title">官方已确认 · 等待结束</string>
+    <string name="car_confirmed_box_body">玄学退休，恭喜成真。数据以官方接口为准。</string>
+    <string name="car_confirmed_error">最近一次询问失败：%1$s（不影响已确认结果）</string>
+    <string name="car_celebrate_again">再听一遍恭喜</string>
+    <string name="car_celebrate_cd">再听一遍恭喜，打开祝贺页</string>
+
+    <!-- ============ 车机可选设置 CarSetup ============ -->
+    <string name="car_setup_kicker">CAR SETUP · 车机专属 · 可选</string>
+    <string name="car_setup_optional_pill">可选 · 不强制</string>
+    <string name="car_setup_title">把倒计时，挂到屏幕上。</string>
+    <string name="car_setup_subtitle">可选，不开启也能正常蹲守 OTA。两项都可以稍后在设置里改。</string>
+    <string name="car_setup_overlay_title">悬浮窗倒计时</string>
+    <string name="car_overlay_code">FLOATING TIMER</string>
+    <string name="car_autostart_code">AUTO START</string>
+    <string name="car_setup_overlay_desc">在车机屏幕上挂一条大号毫秒倒计时。确认推送后，它会整条变蓝闪烁「难道说！！！」。\n需要系统「显示在其他应用上层」权限。</string>
+    <string name="car_setup_overlay_hint_off">点开关后会跳转系统授权页；允许后返回即生效。</string>
+    <string name="car_setup_overlay_hint_pending">已跳转系统授权页 · 允许后返回，这里会自动开启…</string>
+    <string name="car_setup_overlay_hint_granted">权限已就绪 · 悬浮窗会跟随车机值守显示。</string>
+    <string name="car_setup_overlay_hint_denied">还没有拿到悬浮窗权限，保持关闭；可以随时再打开这个开关重试。</string>
+    <string name="car_setup_overlay_hint_on">悬浮窗已开启 · 即使关闭自动查询也会继续显示。</string>
+    <string name="car_setup_overlay_hint_revoked">悬浮窗权限已被收回，已自动关闭。</string>
+    <string name="car_setup_overlay_hint_no_dialog">当前系统没有可用的授权页，保持关闭。</string>
+    <string name="car_setup_overlay_cd">悬浮窗倒计时开关</string>
+    <string name="car_setup_autostart_title">开机自启动</string>
+    <string name="car_setup_autostart_desc">通电开机后自动恢复值守，并尝试打开车机主控台。\n是否放行取决于车机系统与管家白名单，没有统一的运行时权限弹窗。</string>
+    <string name="car_setup_autostart_hint_off">不保证所有车机都能被放行；但开启后我们会尽力。</string>
+    <string name="car_setup_autostart_hint_on">已开启 · 若车机拦截，请到应用详情里尝试加入自启动 / 后台白名单。</string>
+    <string name="car_setup_autostart_cd">开机自启动开关</string>
+    <string name="car_setup_autostart_note">需要自动查询保持开启，开机后才会主动值守。</string>
+    <string name="car_setup_appdetails">去应用详情看看白名单</string>
+    <string name="car_setup_later">也可以稍后在设置里开启</string>
+    <string name="car_setup_complete">完成 · 开始蹲守</string>
+    <string name="car_setup_skip">先不用，直接进入</string>
+    <string name="car_setup_notice">非官方粉丝作品 · 不伪装成官方界面 · 不代替官方通知</string>
+    <string name="car_setup_notif_hint">通知权限未开启：值守仍会运行，只是看不到常驻通知和确认提醒。</string>
+    <string name="car_setup_brand_kicker">OTA PUSH RADAR / 车机版</string>
+
+    <!-- ============ 悬浮窗 ============ -->
+    <string name="car_overlay_wait_kicker">推了么 · 等待</string>
+    <string name="car_overlay_window_kicker">推了么 · 窗口已到 · 已等</string>
+    <string name="car_overlay_confirmed_kicker">推了么 · OTA PUSH RADAR</string>
+    <string name="car_overlay_confirmed_main">难道说！！！</string>
+    <string name="car_overlay_confirmed_sub">%1$s 已推送 · 点击查看</string>
+    <string name="car_overlay_confirmed_sub_unknown">新版本已推送 · 点击查看</string>
+    <string name="car_overlay_old_tag">旧版本不算</string>
+    <string name="car_overlay_unverifiable_tag">日期不明 · 按未推送</string>
+    <string name="car_overlay_error_tag">网络异常 · 稍后重试</string>
+    <string name="car_overlay_days">%1$s天</string>
+    <string name="car_overlay_hms">%1$s:%2$s:%3$s</string>
+    <string name="car_overlay_ms">.%1$s</string>
+    <string name="car_overlay_cd_wait">推了么悬浮窗：等待官方推送。点按打开主控台，可拖动。</string>
+    <string name="car_overlay_cd_confirmed">推了么悬浮窗：难道说！！！OTA 已推送。点按查看。</string>
+
+    <!-- ============ 通知 ============ -->
+    <string name="car_channel_watch">车机值守</string>
+    <string name="car_channel_watch_desc">低优先级常驻通知，表示车机正在替你盯着 OTA</string>
+    <string name="car_channel_confirm">推送确认提醒</string>
+    <string name="car_channel_confirm_desc">确认新版本推送时的高优先级提醒</string>
+    <string name="car_notif_watch_title">推了么 · 车机值守中</string>
+    <string name="car_notif_watch_waiting">等待 %1$s · 每 %2$d 秒自动询问</string>
+    <string name="car_notif_watch_window">窗口已到 · 已等 %1$s · 每 %2$d 秒自动询问</string>
+    <string name="car_notif_watch_auto_off">自动查询已关闭 · 仅维持悬浮窗值守</string>
+    <string name="car_notif_watch_confirmed">已确认推送 %1$s · 点击查看</string>
+    <string name="car_notif_watch_scan">正在替你盯着官方 OTA 推送</string>
+    <string name="car_notif_confirmed_title">难道说！！！OTA 已推送到你的车了</string>
+    <string name="car_notif_confirmed_text">%1$s 已确认推送 · 点击查看主控台</string>
+    <string name="car_notif_confirmed_text_unknown">新版本已确认推送 · 点击查看主控台</string>
+</resources>

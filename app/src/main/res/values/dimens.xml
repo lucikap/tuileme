@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4/8dp 节奏 -->
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+    <dimen name="space_10">40dp</dimen>
+
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="screen_padding_car">48dp</dimen>
+    <dimen name="page_max_width">760dp</dimen>
+    <dimen name="card_corner">28dp</dimen>
+    <dimen name="card_corner_small">20dp</dimen>
+    <dimen name="pill_corner">999dp</dimen>
+    <dimen name="control_height">56dp</dimen>
+    <dimen name="icon_button_size">48dp</dimen>
+    <dimen name="touch_min">48dp</dimen>
+
+    <!-- 模板兼容字段 -->
+    <dimen name="screen_padding_legacy">16dp</dimen>
+    <dimen name="thumb_corner">12dp</dimen>
+    <dimen name="thumb_list_height">132dp</dimen>
+    <dimen name="thumb_width">150dp</dimen>
+    <dimen name="space_small">8dp</dimen>
+    <dimen name="space_medium">16dp</dimen>
+    <dimen name="space_large">24dp</dimen>
+</resources>

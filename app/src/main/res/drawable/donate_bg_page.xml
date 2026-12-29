@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 赞赏页：深墨底 + 底部琥珀暖光（与设置页同一夜色，但更暖一点）。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#0D1118"
+                android:endColor="#07090D" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="520dp"
+                android:centerX="0.5"
+                android:centerY="1.02"
+                android:startColor="#30F6C453"
+                android:centerColor="#10F6C453"
+                android:endColor="#00F6C453" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="440dp"
+                android:centerX="0.06"
+                android:centerY="0.04"
+                android:startColor="#263DABFF"
+                android:centerColor="#0A3DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+</layer-list>

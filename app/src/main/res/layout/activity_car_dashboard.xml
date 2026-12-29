@@ -1,0 +1,1001 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 车机端「推送雷达主控台」：深墨底 + 左琥珀 / 右电光蓝，横屏 1280×720dp 基准 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_car_page"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/car_page_pad_h"
+        android:paddingTop="@dimen/car_page_pad_v"
+        android:paddingRight="@dimen/car_page_pad_h"
+        android:paddingBottom="@dimen/car_page_pad_v">
+
+        <!-- ==================== 顶栏 ==================== -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/car_content_max_width">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="true"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvWordmark"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="-0.01"
+                        android:text="@string/brand_wordmark"
+                        android:textColor="@color/text_primary"
+                        android:textSize="29sp" />
+
+                    <TextView
+                        android:id="@+id/tvWordmarkDot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:text="@string/car_wordmark_dot"
+                        android:textColor="@color/amber"
+                        android:textSize="29sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTopKicker"
+                    style="@style/TextAppearance.Tuileme.Car.Kicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-2dp"
+                    android:text="@string/car_kicker"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/pillBatch"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_car_pill_amber"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp">
+
+                <View
+                    android:id="@+id/viewBatchDot"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:background="@drawable/bg_car_dot_amber" />
+
+                <TextView
+                    android:id="@+id/tvBatchPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.03"
+                    android:maxLines="1"
+                    android:textColor="@color/amber_soft"
+                    android:textSize="13sp"
+                    tools:text="第 2 批 · 预计 2027.01.25 开闸（按 25 日估算）" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pillService"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_car_pill_neutral"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp">
+
+                <View
+                    android:id="@+id/viewServiceDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_car_dot_amber" />
+
+                <TextView
+                    android:id="@+id/tvServiceState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.03"
+                    android:maxLines="1"
+                    android:text="@string/car_status_local"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                style="@style/Widget.Tuileme.Car.SettingsButton"
+                android:layout_marginStart="14dp"
+                android:contentDescription="@string/car_settings_cd"
+                android:src="@drawable/car_ic_settings" />
+        </LinearLayout>
+
+        <!-- ==================== 主体：左 37% / 右 63% ==================== -->
+        <LinearLayout
+            android:id="@+id/body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topBar"
+            app:layout_constraintWidth_max="@dimen/car_content_max_width">
+
+            <!-- ========== 左栏：车辆 / 雷达 / 刷新 ========== -->
+            <LinearLayout
+                android:id="@+id/leftColumn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="37"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvModelKicker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-bold"
+                    android:letterSpacing="0.06"
+                    android:maxLines="1"
+                    android:text="@string/car_model_kicker"
+                    android:textColor="@color/amber_soft"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvModelName"
+                    style="@style/TextAppearance.Tuileme.Car.Model"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="汉" />
+
+                <TextView
+                    android:id="@+id/tvBrandBatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.04"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    tools:text="王朝网 · 第 2 批" />
+
+                <TextView
+                    android:id="@+id/tvVin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.04"
+                    android:maxLines="1"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                        tools:text="VIN · 已绑定" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/viewStateDot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_car_dot_amber" />
+
+                    <TextView
+                        android:id="@+id/tvState"
+                        style="@style/TextAppearance.Tuileme.Car.State"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/car_state_waiting" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/radarFrame"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/car_radar_height"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_car_radar_panel">
+
+                    <com.androidlab.tuileme.ui.CarRadarView
+                        android:id="@+id/carRadar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/car_radar_cd" />
+
+                    <TextView
+                        android:id="@+id/tvRadarKicker"
+                        style="@style/TextAppearance.Tuileme.Car.Kicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/car_radar_kicker" />
+
+                    <TextView
+                        android:id="@+id/tvRadarSector"
+                        style="@style/TextAppearance.Tuileme.Car.Kicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="@string/car_radar_sector"
+                        android:textColor="@color/amber_soft" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnRefresh"
+                    style="@style/Widget.Tuileme.Car.Refresh"
+                    android:layout_marginTop="12dp"
+                    android:contentDescription="@string/car_refresh_cd">
+
+                    <ProgressBar
+                        android:id="@+id/pbRefresh"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:indeterminate="true"
+                        android:indeterminateTint="@color/amber_ink"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/ivRefreshIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/car_ic_refresh"
+                        app:tint="@color/amber_ink" />
+
+                    <TextView
+                        android:id="@+id/tvRefreshLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-bold"
+                        android:letterSpacing="0.02"
+                        android:maxLines="1"
+                        android:text="@string/car_refresh"
+                        android:textColor="@color/amber_ink"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAutoStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:lineSpacingExtra="2dp"
+                    android:minHeight="44dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/car_auto_off"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvQueryCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:letterSpacing="0.04"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    tools:text="已询问 0 次 · 玄学 +0" />
+
+                <TextView
+                    android:id="@+id/tvFooter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/car_footer_notice"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- ========== 右栏：倒计时 Hero / 进度 / 官方回执 ========== -->
+            <LinearLayout
+                android:id="@+id/rightColumn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/car_col_gap"
+                android:layout_weight="63"
+                android:orientation="vertical">
+
+                <!-- Hero -->
+                <LinearLayout
+                    android:id="@+id/heroCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_car_hero"
+                    android:orientation="vertical"
+                    android:paddingLeft="@dimen/car_hero_pad_h"
+                    android:paddingTop="18dp"
+                    android:paddingRight="@dimen/car_hero_pad_h"
+                    android:paddingBottom="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvHeroLabel"
+                            style="@style/TextAppearance.Tuileme.Car.HeroLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/car_hero_label_waiting" />
+
+                        <TextView
+                            android:id="@+id/tvHeroCode"
+                            style="@style/TextAppearance.Tuileme.Car.Kicker"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/car_hero_code_wait" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvHeroSub"
+                        style="@style/TextAppearance.Tuileme.Car.HeroSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        tools:text="预计开闸 2027.01.25 00:00 · 第 2 批 · 按每月 25 日 00:00 估算（非官方）" />
+
+                    <!-- 等待 / 窗口已到：天→毫秒 -->
+                    <LinearLayout
+                        android:id="@+id/groupCountdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/rowCountdown"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="true"
+                            android:orientation="horizontal">
+
+                            <com.androidlab.tuileme.ui.widgets.RollingNumberView
+                                android:id="@+id/tvDays"
+                                style="@style/TextAppearance.Tuileme.Car.Countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:text="02" />
+
+                            <TextView
+                                android:id="@+id/tvUnitDay"
+                                style="@style/TextAppearance.Tuileme.Car.CountdownUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:text="@string/car_unit_day" />
+
+                            <com.androidlab.tuileme.ui.widgets.RollingNumberView
+                                android:id="@+id/tvHours"
+                                style="@style/TextAppearance.Tuileme.Car.Countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:maxLines="1"
+                                android:text="08" />
+
+                            <TextView
+                                android:id="@+id/tvUnitHour"
+                                style="@style/TextAppearance.Tuileme.Car.CountdownUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:text="@string/car_unit_hour" />
+
+                            <com.androidlab.tuileme.ui.widgets.RollingNumberView
+                                android:id="@+id/tvMinutes"
+                                style="@style/TextAppearance.Tuileme.Car.Countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:maxLines="1"
+                                android:text="32" />
+
+                            <TextView
+                                android:id="@+id/tvUnitMinute"
+                                style="@style/TextAppearance.Tuileme.Car.CountdownUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:text="@string/car_unit_minute" />
+
+                            <com.androidlab.tuileme.ui.widgets.RollingNumberView
+                                android:id="@+id/tvSeconds"
+                                style="@style/TextAppearance.Tuileme.Car.Countdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:maxLines="1"
+                                android:text="17" />
+
+                            <TextView
+                                android:id="@+id/tvUnitSecond"
+                                style="@style/TextAppearance.Tuileme.Car.CountdownUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:text="@string/car_unit_second" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowMs"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="false"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <com.androidlab.tuileme.ui.widgets.RollingNumberView
+                                android:id="@+id/tvMs"
+                                style="@style/TextAppearance.Tuileme.Car.Ms"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:text=".846" />
+
+                            <TextView
+                                android:id="@+id/tvMsUnit"
+                                style="@style/TextAppearance.Tuileme.Car.MsUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_marginBottom="24dp"
+                                android:text="@string/car_unit_ms" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:id="@+id/tvMsCaption"
+                                style="@style/TextAppearance.Tuileme.Car.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_marginBottom="26dp"
+                                android:gravity="end"
+                                android:maxLines="2"
+                                android:text="@string/car_ms_caption"
+                                android:textAlignment="viewEnd" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- 已确认推送：版本 / 推送时间 / 官方 content -->
+                    <LinearLayout
+                        android:id="@+id/groupConfirmed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvConfirmedTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-black"
+                            android:letterSpacing="-0.01"
+                            android:maxLines="1"
+                            android:text="@string/car_confirmed_title"
+                            android:textColor="@color/text_primary"
+                            android:textSize="36sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:baselineAligned="true"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvConfirmedVersion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/barlow_condensed_extrabold"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="0.0"
+                                android:maxLines="1"
+                                android:textColor="@color/blue_strong"
+                                android:textSize="@dimen/car_confirmed_version_sp"
+                                tools:text="V1.5.0" />
+
+                            <TextView
+                                android:id="@+id/tvConfirmedVersionUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:letterSpacing="0.06"
+                                android:text="@string/car_confirmed_version_unit"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvConfirmedPushTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-medium"
+                            android:letterSpacing="0.03"
+                            android:maxLines="1"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            tools:text="推送时间 · 2026-12-29 12:00:00" />
+
+                        <TextView
+                            android:id="@+id/tvConfirmedContent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="end"
+                            android:lineSpacingExtra="3dp"
+                            android:maxLines="2"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            tools:text="本次车辆升级版本：V1.5.0，已开始分批推送" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 进度 -->
+                <LinearLayout
+                    android:id="@+id/progressCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/car_card_gap"
+                    android:background="@drawable/bg_car_panel_soft"
+                    android:orientation="vertical"
+                    android:paddingLeft="18dp"
+                    android:paddingTop="12dp"
+                    android:paddingRight="18dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvProgressLabel"
+                            style="@style/TextAppearance.Tuileme.Car.CardLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/car_progress_label" />
+
+                        <TextView
+                            android:id="@+id/tvProgressPercent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_condensed_extrabold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.0"
+                            android:maxLines="1"
+                            android:textColor="@color/amber_strong"
+                            android:textSize="28sp"
+                        tools:text="8.7%" />
+                    </LinearLayout>
+
+                    <com.androidlab.tuileme.ui.CarProgressBar
+                        android:id="@+id/progressBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="16dp"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tvProgressCaption"
+                        style="@style/TextAppearance.Tuileme.Car.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/car_progress_caption" />
+                </LinearLayout>
+
+                <!-- 官方回执 / 结果区：六种状态块互斥或叠加（错误 + 旧版本常驻） -->
+                <LinearLayout
+                    android:id="@+id/resultCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/car_card_gap"
+                    android:background="@drawable/bg_car_panel"
+                    android:orientation="vertical"
+                    android:padding="@dimen/car_panel_pad">
+
+                    <TextView
+                        style="@style/TextAppearance.Tuileme.Car.Kicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/car_result_kicker" />
+
+                    <LinearLayout
+                        android:id="@+id/resultStack"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <!-- 网络 / 接口失败 -->
+                        <LinearLayout
+                            android:id="@+id/boxError"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_car_notice_error"
+                            android:orientation="vertical"
+                            android:padding="@dimen/car_notice_pad"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/car_ic_warning"
+                                    app:tint="@color/danger" />
+
+                                <TextView
+                                    android:id="@+id/tvErrorTitle"
+                                    style="@style/TextAppearance.Tuileme.Car.PanelTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/car_error_title" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvErrorMsg"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:lineSpacingExtra="3dp"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvErrorHint"
+                                style="@style/TextAppearance.Tuileme.Car.PanelBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/car_error_retry_auto" />
+                        </LinearLayout>
+
+                        <!-- 旧版本：常驻、显眼、琥珀警示，绝不蓝色庆祝 -->
+                        <LinearLayout
+                            android:id="@+id/boxOld"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_car_notice_amber"
+                            android:orientation="vertical"
+                            android:padding="@dimen/car_notice_pad"
+                            android:visibility="gone"
+                            tools:visibility="visible">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/car_ic_warning"
+                                    app:tint="@color/amber" />
+
+                                <TextView
+                                    android:id="@+id/tvOldTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:textColor="@color/amber_soft"
+                                    android:textSize="15sp"
+                                    tools:text="查到旧版本 V1.4.0 · 提前满 10 天 · 不算推送" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvOldBody"
+                                style="@style/TextAppearance.Tuileme.Car.PanelBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textColor="@color/text_secondary"
+                                tools:text="推送时间 2026-10-19，比本批计划日 2027.01.25 早 10 天或以上 → 不算推送。继续等本批新版本。" />
+                        </LinearLayout>
+
+                        <!-- 日期不明的升级记录 -->
+                        <LinearLayout
+                            android:id="@+id/boxUnverifiable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_car_notice_amber"
+                            android:orientation="vertical"
+                            android:padding="@dimen/car_notice_pad"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/car_ic_warning"
+                                    app:tint="@color/amber" />
+
+                                <TextView
+                                    android:id="@+id/tvUnverifiableTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="@string/car_unverifiable_title"
+                                    android:textColor="@color/amber_soft"
+                                    android:textSize="15sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvUnverifiableBody"
+                                style="@style/TextAppearance.Tuileme.Car.PanelBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/car_unverifiable_body"
+                                android:textColor="@color/text_secondary" />
+                        </LinearLayout>
+
+                        <!-- 无记录 / 正在查询 -->
+                        <LinearLayout
+                            android:id="@+id/boxNoRecord"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/car_ic_info"
+                                    app:tint="@color/amber_soft" />
+
+                                <TextView
+                                    android:id="@+id/tvNoRecordTitle"
+                                    style="@style/TextAppearance.Tuileme.Car.PanelTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/car_no_record_title" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvNoRecordBody"
+                                style="@style/TextAppearance.Tuileme.Car.PanelBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginStart="26dp"
+                                android:text="@string/car_no_record_body" />
+                        </LinearLayout>
+
+                        <!-- has_update=false：中性提示，不当作错误 -->
+                        <LinearLayout
+                            android:id="@+id/boxNoUpdate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/car_ic_info"
+                                    app:tint="@color/text_muted" />
+
+                                <TextView
+                                    android:id="@+id/tvNoUpdateTitle"
+                                    style="@style/TextAppearance.Tuileme.Car.PanelTitle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/car_no_update_title" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvNoUpdateBody"
+                                style="@style/TextAppearance.Tuileme.Car.PanelBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginStart="26dp"
+                                android:ellipsize="end"
+                                android:maxLines="3"
+                                tools:text="「车辆不在本次升级范围」系统数据同步存在延迟，可持续关注官方OTA升级通知" />
+                        </LinearLayout>
+
+                        <!-- 已确认推送：粘性确认 + 再听一遍恭喜 -->
+                        <LinearLayout
+                            android:id="@+id/boxConfirmed"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_car_notice_blue"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/car_notice_pad"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvConfirmedBoxTitle"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="@string/car_confirmed_box_title"
+                                    android:textColor="@color/blue_strong"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tvConfirmedBoxBody"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:lineSpacingExtra="2dp"
+                                    android:text="@string/car_confirmed_box_body"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tvConfirmedError"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:ellipsize="end"
+                                    android:lineSpacingExtra="2dp"
+                                    android:maxLines="2"
+                                    android:textColor="@color/amber_soft"
+                                    android:textSize="12sp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/btnCelebrate"
+                                style="@style/Widget.Tuileme.Car.Celebrate"
+                                android:layout_marginStart="14dp"
+                                android:contentDescription="@string/car_celebrate_cd">
+
+                                <TextView
+                                    android:id="@+id/tvCelebrateLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:letterSpacing="0.02"
+                                    android:maxLines="1"
+                                    android:text="@string/car_celebrate_again"
+                                    android:textColor="@color/blue_ink"
+                                    android:textSize="16sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 祝贺页：墨蓝渐变 + 顶部电光蓝光晕 + 两侧冷光；不是纯黑。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#0A1D38"
+                android:centerColor="#081527"
+                android:endColor="#040910" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="600dp"
+                android:centerX="0.5"
+                android:centerY="0.16"
+                android:startColor="#663DABFF"
+                android:centerColor="#243DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="440dp"
+                android:centerX="0.04"
+                android:centerY="0.92"
+                android:startColor="#2E0A5AB8"
+                android:centerColor="#140A5AB8"
+                android:endColor="#000A5AB8" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="400dp"
+                android:centerX="0.98"
+                android:centerY="0.86"
+                android:startColor="#1FF6C453"
+                android:centerColor="#0AF6C453"
+                android:endColor="#00F6C453" />
+        </shape>
+    </item>
+</layer-list>

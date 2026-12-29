@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name 由 productFlavors 的 resValue 提供：手机版「推了么」、车机版「推了么·车机」。 -->
+    <string name="brand_wordmark">推了么</string>
+    <string name="brand_tagline">你的 OTA，到底推了么？</string>
+    <string name="brand_kicker">OTA PUSH RADAR</string>
+    <string name="official_notice">非比亚迪官方应用 · 粉丝自制等待工具</string>
+    <string name="common_back">返回</string>
+    <string name="common_settings">设置</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_confirm">知道了</string>
+    <string name="common_retry">再试一次</string>
+    <string name="common_loading">加载中…</string>
+    <string name="common_vin_hint">车架号（VIN）</string>
+</resources>

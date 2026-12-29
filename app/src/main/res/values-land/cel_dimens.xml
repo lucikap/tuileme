@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 车机横屏 1280x720dp：标题 40sp 时约两行，信息与按钮可在一屏内完整显示（不依赖滚动）。 -->
+    <dimen name="cel_content_max_width">760dp</dimen>
+    <dimen name="cel_title_size">40sp</dimen>
+    <dimen name="cel_emblem_size">60dp</dimen>
+    <dimen name="cel_info_version_size">32sp</dimen>
+    <dimen name="cel_vertical_padding">14dp</dimen>
+</resources>

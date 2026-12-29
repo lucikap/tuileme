@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  确认祝贺页：全屏墨蓝 + 渐变光晕 + 自绘彩带/圆环（CelebrationConfettiView）。
+  - 主标题文本必须完整包含契约指定文案（@string/cel_title），这里不拆字、不加 emoji。
+  - 手机竖屏：30sp，360dp 宽下约 3 行；车机横屏：42sp（values-land/cel_dimens.xml），约 2 行。
+  - 外层 ScrollView + fillViewport：内容低于视口时垂直居中；小屏/超大字号时可滚动，不裁切。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/celebrationRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cel_bg_page">
+
+    <ScrollView
+        android:id="@+id/celebrationScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/celebrationStage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/screen_padding"
+            android:paddingTop="@dimen/cel_vertical_padding"
+            android:paddingRight="@dimen/screen_padding"
+            android:paddingBottom="@dimen/cel_vertical_padding">
+
+            <LinearLayout
+                android:id="@+id/celebrationColumn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.5"
+                app:layout_constraintWidth_max="@dimen/cel_content_max_width">
+
+                <!-- 顶部小字：难道说！！！（淡入弹入 + 轻闪） -->
+                <LinearLayout
+                    android:id="@+id/celKickerPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/cel_bg_kicker_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingRight="16dp"
+                    android:paddingBottom="9dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cel_ic_spark"
+                        android:tint="#BFE6FF" />
+
+                    <TextView
+                        android:id="@+id/celKicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:layout_marginEnd="7dp"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.12"
+                        android:text="@string/cel_kicker"
+                        android:textColor="#EAF7FF"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cel_ic_spark"
+                        android:tint="#BFE6FF" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/celEmblem"
+                    android:layout_width="@dimen/cel_emblem_size"
+                    android:layout_height="@dimen/cel_emblem_size"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/cel_bg_emblem"
+                    android:contentDescription="@string/cel_emblem_content_desc"
+                    android:padding="16dp"
+                    android:src="@drawable/cel_ic_check"
+                    android:tint="@color/blue_ink" />
+
+                <!-- 主标题：必须完整原样包含「恭喜成为尊贵的天神之眼C城市领航（视觉版）车主！！！」 -->
+                <TextView
+                    android:id="@+id/celebrationTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:breakStrategy="balanced"
+                    android:contentDescription="@string/cel_title"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center_horizontal"
+                    android:hyphenationFrequency="none"
+                    android:letterSpacing="0.005"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/cel_title_display"
+                    android:textColor="#F4F9FF"
+                    android:textSize="@dimen/cel_title_size" />
+
+                <TextView
+                    android:id="@+id/celSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center_horizontal"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/cel_subtitle"
+                    android:textColor="#C8D8EA"
+                    android:textSize="16sp" />
+
+                <View
+                    android:id="@+id/celDivider"
+                    android:layout_width="96dp"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/cel_bg_divider" />
+
+                <!-- 信息条：版本 / 官方推送时间 / 车型 + 脱敏 VIN -->
+                <LinearLayout
+                    android:id="@+id/celInfoCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/cel_bg_info_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:textAppearance="@style/TextAppearance.Tuileme.Cel.InfoLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/cel_version_label" />
+
+                            <TextView
+                                android:id="@+id/celValueVersion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="@font/barlow_condensed_bold"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="0.03"
+                                android:maxLines="1"
+                                android:textColor="@color/blue_strong"
+                                android:textSize="@dimen/cel_info_version_size" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1.55"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:textAppearance="@style/TextAppearance.Tuileme.Cel.InfoLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/cel_push_time_label" />
+
+                            <TextView
+                                android:id="@+id/celValuePushTime"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="sans-serif-bold"
+                                android:lineSpacingExtra="2dp"
+                                android:maxLines="2"
+                                android:textColor="#F2F8FF"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:background="#1FFFFFFF" />
+
+                    <LinearLayout
+                        android:id="@+id/celVehicleRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:textAppearance="@style/TextAppearance.Tuileme.Cel.InfoLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/cel_vehicle_label" />
+
+                        <TextView
+                            android:id="@+id/celValueVehicle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:lineSpacingExtra="2dp"
+                            android:textAppearance="@style/TextAppearance.Tuileme.Cel.InfoValue" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/celButtonRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/celBtnAccept"
+                        style="@style/Widget.Tuileme.Button.PrimaryBlue"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1.15"
+                        android:maxLines="1"
+                        android:minHeight="56dp"
+                        android:minWidth="0dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:text="@string/cel_accept" />
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/celBtnRadar"
+                        style="@style/Widget.Tuileme.Button.Ghost"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:maxLines="1"
+                        android:minHeight="56dp"
+                        android:minWidth="0dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:text="@string/cel_radar_again" />
+                </LinearLayout>
+
+                <TextView
+                    android:textAppearance="@style/TextAppearance.Tuileme.Cel.Footnote"
+                    android:id="@+id/celFootnote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_horizontal"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/cel_footnote" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- 自绘彩带/圆环/光斑：盖在内容之上，不拦截触摸，不参与无障碍焦点。 -->
+    <com.androidlab.tuileme.ui.widgets.CelebrationConfettiView
+        android:id="@+id/celebrationConfetti"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+</FrameLayout>

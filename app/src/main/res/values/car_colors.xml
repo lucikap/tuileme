@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 悬浮窗确认态呼吸闪烁的两端：亮蓝 <-> 深蓝 -->
+    <color name="car_flash_bright">#2E9BFF</color>
+    <color name="car_flash_deep">#062F63</color>
+    <!-- 蓝底上的次级白字 -->
+    <color name="car_on_blue_soft">#D9EEFF</color>
+    <!-- 透明深底，用于确认块 -->
+    <color name="car_scrim_deep">#0A0E15</color>
+</resources>

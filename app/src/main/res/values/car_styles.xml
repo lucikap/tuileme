@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 车机专属文本层级：大数字用 Barlow Condensed ExtraBold，标签用系统 sans / mono -->
+    <style name="TextAppearance.Tuileme.Car.Kicker" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:letterSpacing">0.14</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.Caption" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.HeroLabel" parent="">
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/amber_soft</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.HeroSub" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.Countdown" parent="">
+        <item name="android:fontFamily">@font/barlow_condensed_extrabold</item>
+        <item name="android:textSize">@dimen/car_countdown_sp</item>
+        <item name="android:textColor">@color/amber_strong</item>
+        <item name="android:letterSpacing">0.0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.CountdownUnit" parent="">
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textSize">@dimen/car_countdown_unit_sp</item>
+        <item name="android:textColor">@color/amber_soft</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.Ms" parent="">
+        <item name="android:fontFamily">@font/barlow_condensed_extrabold</item>
+        <item name="android:textSize">@dimen/car_ms_sp</item>
+        <item name="android:textColor">@color/amber</item>
+        <item name="android:letterSpacing">0.0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.MsUnit" parent="">
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/amber_soft</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.Model" parent="">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textSize">@dimen/car_model_sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.State" parent="">
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/amber_soft</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.CardLabel" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.PanelTitle" parent="">
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.PanelBody" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.SetupTitle" parent="">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textSize">42sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="TextAppearance.Tuileme.Car.SetupCardTitle" parent="">
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- 大号设置按钮：56dp 触控区 -->
+    <style name="Widget.Tuileme.Car.SettingsButton" parent="">
+        <item name="android:layout_width">@dimen/car_settings_size</item>
+        <item name="android:layout_height">@dimen/car_settings_size</item>
+        <item name="android:background">@drawable/bg_car_setting_button</item>
+        <item name="android:padding">15dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/text_primary</item>
+    </style>
+
+    <!-- 刷新主按钮：≥64dp 高，自定义 ripple 背景由代码按状态切换 -->
+    <style name="Widget.Tuileme.Car.Refresh" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/car_touch_primary</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+        <item name="android:background">@drawable/bg_car_refresh_amber</item>
+    </style>
+
+    <style name="Widget.Tuileme.Car.Celebrate" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/car_touch_secondary</item>
+        <item name="android:minWidth">136dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:background">@drawable/bg_car_celebrate</item>
+    </style>
+
+    <style name="Widget.Tuileme.Car.OverlayTag" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_car_tag_amber</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/amber_soft</item>
+    </style>
+
+    <style name="Widget.Tuileme.Car.Switch" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">60dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+</resources>

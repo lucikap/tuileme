@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================ -->
+    <!-- 入列前彩蛋：B / C 眼别选择（EyePickActivity）                  -->
+    <!-- ============================================================ -->
+
+    <string name="eye_top_label">入列前 · 先对个暗号</string>
+    <string name="eye_top_pill">彩蛋</string>
+    <string name="eye_kicker">绑车之前 · 先认个门派</string>
+    <string name="eye_title">先对个暗号：\n你是哪一派？</string>
+    <string name="eye_subtitle">同是天神之眼，热闹不一定是同一场。先认领你的阵营，再决定往哪边排队。</string>
+
+    <!-- C 派：本次 OTA 主角 -->
+    <string name="eye_c_mark">C</string>
+    <string name="eye_c_pill">本次 OTA 主角</string>
+    <string name="eye_c_title">天神之眼 C 车主</string>
+    <string name="eye_c_subtitle">城市领航（视觉版）</string>
+    <string name="eye_c_cta">进入本次推送行列</string>
+
+    <!-- B 派：来串门的围观群众 -->
+    <string name="eye_b_mark">B</string>
+    <string name="eye_b_pill">围观群众</string>
+    <string name="eye_b_title">天神之眼 B 车主</string>
+    <string name="eye_b_subtitle">来串个门 · 看看 C 车主的热闹</string>
+    <string name="eye_b_cta">来都来了，看看热闹</string>
+
+    <string name="eye_footer">仅供娱乐 · 不管选哪派，都不会写入车辆档案，别太当真。</string>
+
+    <!-- B 车主彩蛋弹窗：主句与底部声明按用户原句逐字呈现。 -->
+    <string name="eye_b_dialog_kicker">暗号对上了 · 但排错了队</string>
+    <string name="eye_b_dialog_title">B 车主？先别急着排队</string>
+    <string name="eye_b_dialog_main">不在本次ota行列，建议：推沟里</string>
+    <!-- 排版用：原句逐字保留，仅在「建议」前换行，避免把「行列」拆开。 -->
+    <string name="eye_b_dialog_main_display">不在本次ota行列，\n建议：推沟里</string>
+    <string name="eye_b_dialog_footer">仅供娱乐，请勿过度解读，天神之眼B后续将推出更先进模型，敬请期待！</string>
+    <string name="eye_b_dialog_cta_c">好吧，我是 C 车主</string>
+    <string name="eye_b_dialog_stay">我再笑一会儿</string>
+    <string name="eye_b_clown_cd">三个表情：笑哭、指人、小丑</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 顶部 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_kicker">OTA PUSH RADAR</string>
+    <string name="settings_top_badge">非官方粉丝作品</string>
+
+    <!-- 我的座驾 -->
+    <string name="settings_section_vehicle">我的座驾</string>
+    <string name="settings_vehicle_bound_pill">已绑定</string>
+    <string name="settings_vehicle_current_label">当前座驾</string>
+    <string name="settings_vehicle_empty_pill">未绑定</string>
+    <string name="settings_vehicle_batch_format">%1$s · %2$s</string>
+    <string name="settings_vehicle_plan_format">计划时刻 %1$s · Asia/Shanghai</string>
+    <string name="settings_vehicle_plan_estimated_format">计划时刻 %1$s · 预估，非官方承诺（Asia/Shanghai）</string>
+    <string name="settings_vin_label_masked">VIN · 已脱敏</string>
+    <string name="settings_vin_label_full">VIN · 完整（请勿截图分享）</string>
+    <string name="settings_vin_show">显示完整</string>
+    <string name="settings_vin_hide">隐藏</string>
+    <string name="settings_vehicle_bound_at_format">绑定于 %1$s</string>
+    <string name="settings_edit_vehicle">编辑车辆</string>
+    <string name="settings_unbind_vehicle">解除绑定</string>
+    <string name="settings_vehicle_empty_title">还没有绑定座驾</string>
+    <string name="settings_vehicle_empty_desc">绑定 VIN 与车型后，才能替你盯着官方推送。协议已保留，重新绑定即可继续。</string>
+    <string name="settings_vehicle_empty_action">去绑定车辆</string>
+    <string name="settings_unbind_title">解除绑定？</string>
+    <string name="settings_unbind_message">会清空 VIN、车型、本地 OTA 缓存与确认记录，并关闭悬浮窗和开机自启动。已同意的用户协议会保留。\n\n确定要和这辆车说再见吗？</string>
+    <string name="settings_unbind_confirm">解除绑定</string>
+    <string name="settings_unbind_done">已解除绑定</string>
+
+    <!-- 自动查询 -->
+    <string name="settings_section_auto">自动查询</string>
+    <string name="settings_auto_title">自动查询</string>
+    <string name="settings_auto_desc">App 打开时，替你定时去官方门口张望。</string>
+    <string name="settings_auto_interval_label">查询周期</string>
+    <string name="settings_interval_30">30 秒</string>
+    <string name="settings_interval_60">1 分钟</string>
+    <string name="settings_interval_180">3 分钟</string>
+    <string name="settings_interval_300">5 分钟</string>
+    <string name="settings_auto_note">只在 App 打开时自动问；车机开启悬浮窗 / 自启动后由后台值守。</string>
+    <string name="settings_auto_status_running_format">运行中 · 每 %1$s自动查询</string>
+    <string name="settings_auto_status_overlay_only">运行中 · 悬浮窗值守中（自动查询已关闭）</string>
+    <string name="settings_auto_status_not_running">未运行 · 需开启悬浮窗或自启动</string>
+    <string name="settings_auto_status_off">未运行 · 自动查询已关闭</string>
+    <string name="settings_auto_status_phone_on_format">已开启 · 每 %1$s自动查询（仅 App 打开时）</string>
+
+    <!-- 体验 -->
+    <string name="settings_section_experience">体验</string>
+    <string name="settings_reduce_motion_title">减少动效</string>
+    <string name="settings_reduce_motion_desc">关掉彩带、光晕与震动；倒计时照常跳。</string>
+
+    <!-- 车机专属 -->
+    <string name="settings_section_car">车机专属</string>
+    <string name="settings_car_only_hint">仅车机版显示</string>
+    <string name="settings_overlay_title">悬浮窗倒计时</string>
+    <string name="settings_overlay_desc">在车机屏幕上常驻一个琥珀色倒计时；确认推送后切蓝色，并亮出「难道说！！！」。</string>
+    <string name="settings_overlay_permission_granted">悬浮窗权限：已授权</string>
+    <string name="settings_overlay_permission_denied">悬浮窗权限：未授权 · 开启时会先跳转系统授权页</string>
+    <string name="settings_overlay_permission_denied_toast">还没拿到悬浮窗权限，悬浮窗先不显示</string>
+    <string name="settings_overlay_revoked_toast">悬浮窗权限已被系统收回，已帮你关闭悬浮窗倒计时</string>
+    <string name="settings_overlay_settings_unavailable">没能打开悬浮窗授权页，请到系统设置里手动授权</string>
+    <string name="settings_autostart_title">开机自启动</string>
+    <string name="settings_autostart_desc">开机后自动启动后台值守并尝试打开车机界面；是否放行由车机系统管家决定（部分车机需在自启动白名单中允许）。</string>
+    <string name="settings_autostart_settings_row">去系统设置放行自启动 / 后台</string>
+    <string name="settings_autostart_note">这是系统级权限，没有统一的运行时弹窗；不同车机的放行入口不一样，通常在系统管家或应用详情里。</string>
+    <string name="settings_autostart_toast">已开启开机自启动；能否拉起由车机系统管家决定，建议在自启动白名单中放行</string>
+    <string name="settings_service_label">后台值守状态</string>
+    <string name="settings_service_running_format">值守中 · 每 %1$s自动查询</string>
+    <string name="settings_service_overlay_only">悬浮窗值守中 · 自动查询已关闭</string>
+    <string name="settings_service_not_running">未开启（需开启悬浮窗或自启动 + 自动查询）</string>
+    <string name="settings_notification_granted">通知权限：已授权 · 确认推送时会发提醒</string>
+    <string name="settings_notification_denied">通知权限：未授权 · 仍可值守，但可能收不到推送提醒</string>
+    <string name="settings_notification_denied_toast">没拿到通知权限：值守照常，但可能收不到推送提醒</string>
+
+    <!-- 支持一下 -->
+    <string name="settings_section_support">支持一下</string>
+    <string name="settings_donation_title">请 Brukamen 喝杯咖啡</string>
+    <string name="settings_donation_body">如果它帮你熬过了等待，欢迎扫码赞赏。完全自愿，不解锁任何功能，也不会让 OTA 早一秒推送（能的话我先给自己刷一台）。</string>
+    <string name="settings_donation_qr_content_desc">Brukamen 的赞赏码，点击放大查看</string>
+    <string name="settings_donation_caption">点击放大 · 长按或截图保存</string>
+    <string name="settings_donation_action">放大看看</string>
+
+    <!-- 赞赏码大图页（与设置页同属「支持一下」模块，文案统一放这里） -->
+    <string name="donate_title">赞赏码</string>
+    <string name="donate_kicker">SUPPORT THE RADAR</string>
+    <string name="donate_badge">非官方</string>
+    <string name="donate_eyebrow">请 Brukamen 喝杯咖啡</string>
+    <string name="donate_headline">如果它帮你熬过了等待</string>
+    <string name="donate_body">欢迎扫码赞赏。完全自愿，不解锁任何功能，也不会让 OTA 早一秒推送（能的话我先给自己刷一台）。</string>
+    <string name="donate_qr_content_desc">Brukamen 的赞赏码，长按可保存到相册</string>
+    <string name="donate_caption">长按或截图保存 · 扫码前请确认收款方显示为 Brukamen / 布鲁卡门</string>
+    <string name="donate_voluntary">赞赏完全自愿，不解锁功能，不影响推送结果。</string>
+    <string name="donate_back">返回设置</string>
+    <string name="donate_footnote">非官方粉丝作品 · 赞赏仅用于支持作者，与比亚迪无关</string>
+    <string name="donate_saving">正在保存赞赏码…</string>
+    <string name="donate_saved">已保存到相册 Pictures/Tuileme</string>
+    <string name="donate_save_failed">保存失败，请直接截图保存</string>
+    <string name="donate_save_unsupported">当前系统版本请直接截图保存这张赞赏码</string>
+
+    <!-- 关于 -->
+    <string name="settings_section_about">关于</string>
+    <string name="settings_version_format">v%1$s</string>
+    <string name="settings_about_notice">非比亚迪官方应用 · 粉丝自制等待工具 · 作者 Brukamen</string>
+    <string name="settings_about_quote">等待时长已被精确到毫秒，但官方推送不按毫秒走。</string>
+    <string name="settings_agreement_row">用户协议与隐私说明</string>
+    <string name="settings_agreement_hint">查看</string>
+    <string name="settings_data_source_title">数据来源</string>
+    <string name="settings_data_source_body">数据来自官方 OTA 查询 H5 的公开查询接口；本应用非官方，接口可能随时变更或失效。车型批次与计划时刻均为预测，不构成任何承诺；实际推送以官方为准。</string>
+    <string name="settings_footer">非官方粉丝作品，与比亚迪及其关联公司无关。</string>
+
+    <!-- QA 调试 -->
+    <string name="settings_qa_title">QA 调试</string>
+    <string name="settings_qa_badge">DEBUG</string>
+    <string name="settings_qa_note">仅调试构建可见；正式版不包含。</string>
+    <string name="settings_qa_simulate">模拟收到新 OTA</string>
+    <string name="settings_qa_reset">重置为等待中（清除确认/缓存）</string>
+    <string name="settings_qa_hint">模拟会写入一条已确认记录并直接打开祝贺页；重置会清掉确认态与 OTA 缓存，回到等待态（保留车辆与询问次数）。</string>
+    <string name="settings_qa_simulated_toast">已模拟收到新 OTA（仅调试构建）</string>
+    <string name="settings_qa_simulate_failed">模拟失败：没有拿到已确认记录</string>
+    <string name="settings_qa_reset_toast">已重置为等待中（清除确认/缓存）</string>
+    <string name="settings_qa_reset_failed">重置失败，请稍后再试</string>
+</resources>

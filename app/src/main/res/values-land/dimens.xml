@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 车机横屏：表单/协议/设置类页面可以比手机更宽，但不做无意义的拉伸。 -->
+    <dimen name="page_max_width">900dp</dimen>
+    <dimen name="screen_padding">48dp</dimen>
+</resources>

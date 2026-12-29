@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首启协议页背景：深墨渐变 + 右上琥珀柔光 + 左下极淡余温。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#11141D"
+                android:centerColor="#0A0D14"
+                android:endColor="#07090D"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item
+        android:width="460dp"
+        android:height="460dp"
+        android:gravity="top|end">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50%p"
+                android:startColor="#4DF6C453"
+                android:centerColor="#1AF6C453"
+                android:endColor="#00F6C453" />
+        </shape>
+    </item>
+    <item
+        android:width="340dp"
+        android:height="340dp"
+        android:gravity="bottom|start">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50%p"
+                android:startColor="#1AF6C453"
+                android:centerColor="#0AF6C453"
+                android:endColor="#00F6C453" />
+        </shape>
+    </item>
+</layer-list>

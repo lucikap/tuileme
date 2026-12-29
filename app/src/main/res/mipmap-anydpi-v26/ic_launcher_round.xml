@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 圆形启动器图标（V2「BYD × OTA」）：与方形共用同一套 adaptive 图层（系统按启动器形状裁切）。
+     legacy 圆形 PNG 见各 mipmap-*dpi/ic_launcher_round.png。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

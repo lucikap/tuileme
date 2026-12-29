@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 灵感/新发现：双星闪光（主星 + 副星）。
+     24dp / 24-unit viewport linear icon. White paths so callers can colour it with
+     android:tint / app:tint (e.g. @color/amber or @color/text_secondary). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M10.2 5.5L11.9 10.9L17.3 12.6L11.9 14.3L10.2 19.7L8.5 14.3L3.1 12.6L8.5 10.9Z"
+        android:fillColor="#FFFFFFFF"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M18.4 2.8L19.2 5.2L21.6 6L19.2 6.8L18.4 9.2L17.6 6.8L15.2 6L17.6 5.2Z"
+        android:fillColor="#FFFFFFFF"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

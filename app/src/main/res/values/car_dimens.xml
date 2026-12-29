@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 车机主控台基准 1280×720dp，此宽度上限只在超宽屏（>1600dp）生效 -->
+    <dimen name="car_content_max_width">1480dp</dimen>
+    <dimen name="car_content_max_width_setup">1280dp</dimen>
+    <dimen name="car_page_pad_h">48dp</dimen>
+    <dimen name="car_page_pad_v">14dp</dimen>
+    <dimen name="car_col_gap">26dp</dimen>
+    <dimen name="car_card_gap">10dp</dimen>
+
+    <dimen name="car_model_sp">54sp</dimen>
+    <dimen name="car_countdown_sp">88sp</dimen>
+    <dimen name="car_countdown_unit_sp">15sp</dimen>
+    <dimen name="car_ms_sp">120sp</dimen>
+    <dimen name="car_confirmed_version_sp">66sp</dimen>
+
+    <dimen name="car_radar_height">178dp</dimen>
+    <dimen name="car_touch_primary">68dp</dimen>
+    <dimen name="car_touch_secondary">56dp</dimen>
+    <dimen name="car_settings_size">56dp</dimen>
+    <dimen name="car_hero_pad_h">26dp</dimen>
+    <dimen name="car_hero_pad_v">20dp</dimen>
+    <dimen name="car_panel_pad">16dp</dimen>
+    <dimen name="car_notice_pad">12dp</dimen>
+    <dimen name="car_badge_size">56dp</dimen>
+    <dimen name="car_overlay_min_width">400dp</dimen>
+    <dimen name="car_setup_card_pad">26dp</dimen>
+</resources>

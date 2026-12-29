@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 祝贺页：主标题必须与契约逐字一致（含全角括号与三个感叹号）。 -->
+    <string name="cel_kicker">难道说！！！</string>
+    <string name="cel_title">恭喜成为尊贵的天神之眼C城市领航（视觉版）车主！！！</string>
+    <!-- 仅用于排版换行；语义内容与 cel_title 完全一致，无障碍标签仍读 cel_title。 -->
+    <string name="cel_title_display">恭喜成为尊贵的\n天神之眼C城市领航\n（视觉版）车主！！！</string>
+    <string name="cel_subtitle">你的等待没有白等，玄学今天站在了你这边。</string>
+    <string name="cel_version_label">版本</string>
+    <string name="cel_push_time_label">官方推送时间</string>
+    <string name="cel_vehicle_label">车型 · VIN</string>
+    <string name="cel_vehicle_format">%1$s · VIN %2$s</string>
+    <string name="cel_vehicle_only_format">%1$s</string>
+    <string name="cel_unknown">—</string>
+    <string name="cel_emblem_content_desc">确认推送成功</string>
+    <string name="cel_accept">收下这份尊贵</string>
+    <string name="cel_radar_again">再瞄一眼雷达</string>
+    <string name="cel_footnote">数据来自官方 OTA 查询接口返回 · 推了么，非官方粉丝作品</string>
+
+    <!-- 祝贺页专用尺寸；横屏（车机）覆盖值在 values-land/cel_dimens.xml。 -->
+    <dimen name="cel_content_max_width">640dp</dimen>
+    <dimen name="cel_title_size">30sp</dimen>
+    <dimen name="cel_emblem_size">58dp</dimen>
+    <dimen name="cel_info_version_size">30sp</dimen>
+    <dimen name="cel_vertical_padding">14dp</dimen>
+</resources>

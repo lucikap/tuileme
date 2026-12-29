@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 守护/安全：盾牌 + 对勾。
+     24dp / 24-unit viewport linear icon. White paths so callers can colour it with
+     android:tint / app:tint (e.g. @color/amber or @color/text_secondary). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12 3L19 5.8V11.4C19 15.7 16.1 19.1 12 20.8C7.9 19.1 5 15.7 5 11.4V5.8L12 3Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M8.9 12.1L11.2 14.4L15.3 9.9"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

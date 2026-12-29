@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================ -->
+    <!-- 首启协议（AgreementActivity）                                  -->
+    <!-- ============================================================ -->
+
+    <string name="agree_top_label_gate">首启协议</string>
+    <string name="agree_top_label_review">协议回顾</string>
+    <string name="agree_top_version">v1.0</string>
+    <string name="agree_kicker">首启协议 · 先读再开等</string>
+    <string name="agree_review_kicker">协议回顾 · 你同意过的版本</string>
+    <string name="agree_title">先说好，\n再开等。</string>
+    <string name="agree_subtitle">在把 VIN 交给雷达之前，花两分钟把话说开：你的数据去哪、预测算什么、什么事我们保证不了。</string>
+    <string name="agree_official_detail">与比亚迪及其关联公司、经销商无任何关联、合作或授权。名称、界面和文案均为粉丝自制，不使用官方 Logo 与官方素材。</string>
+    <string name="agree_meta_version">协议版本 v1.0 · 生效日期 2026-12-29</string>
+    <string name="agree_meta_author">作者 Brukamen · 独立非官方粉丝项目</string>
+    <string name="agree_scroll_hint">↓ 向下滑动，读完再决定</string>
+    <string name="agree_scroll_hint_review">↓ 向下滑动，可随时回顾全文</string>
+    <string name="agree_review_note">这是你此前同意的版本。读完后点底部「读完了，返回」；不会重复写入同意记录。</string>
+    <string name="agree_sections_label">协议正文</string>
+    <string name="agree_sections_meta">共 %1$d 节 · 约 3 分钟读完</string>
+    <string name="agree_footer">协议版本 v1.0 · 生效日期 2026-12-29\n作者 Brukamen · 非比亚迪官方应用 · 粉丝自制等待工具</string>
+    <string name="agree_loading">正在展开协议…</string>
+    <string name="agree_load_error">协议文本没能加载出来。请重启应用后再试；如果仍然不行，请卸载后重新安装。</string>
+    <string name="agree_checkbox">我已阅读并同意《用户协议》与《隐私及免责说明》</string>
+    <string name="agree_primary">同意，开始等推送</string>
+    <string name="agree_primary_review">读完了，返回</string>
+    <string name="agree_decline">不同意，先退出</string>
+    <string name="agree_exit_title">先不开始？</string>
+    <string name="agree_exit_message">不同意协议就无法使用「推了么」。现在退出不会保存任何车辆信息；之后想用了，随时可以再打开。</string>
+    <string name="agree_exit_positive">退出应用</string>
+    <string name="agree_exit_negative">再看看协议</string>
+    <string name="agree_unchecked_toast">请先勾选「我已阅读并同意」，再点同意。</string>
+
+    <!-- ============================================================ -->
+    <!-- 绑车引导 · 公共                                                -->
+    <!-- ============================================================ -->
+
+    <string name="ob_top_kicker_new">绑定车辆 · 三步完成</string>
+    <string name="ob_top_kicker_edit">编辑车辆 · 重新排队</string>
+    <string name="ob_top_title_new">绑定你的车</string>
+    <string name="ob_top_title_edit">编辑车辆</string>
+    <string name="ob_step_total"> / 03</string>
+    <string name="ob_num_01">01</string>
+    <string name="ob_num_1">1</string>
+    <string name="ob_num_2">2</string>
+    <string name="ob_num_3">3</string>
+    <string name="ob_step_progress_cd">第 %1$d 步，共 3 步</string>
+    <string name="ob_edit_banner">编辑车辆 · 修改后会重新判断推送状态。旧车缓存与确认状态会清空。</string>
+
+    <!-- ============================================================ -->
+    <!-- 第 1 步：VIN                                                   -->
+    <!-- ============================================================ -->
+
+    <string name="ob_s0_kicker">第 1 步 · 认车</string>
+    <string name="ob_s0_title">先把你的车认出来</string>
+    <string name="ob_s0_subtitle">VIN 是车的身份证：17 位，一位都不能少。我们用它去官方 OTA 查询页替你张望。</string>
+    <string name="ob_vin_label">VIN · 车架号</string>
+    <string name="ob_vin_count">%1$d / 17</string>
+    <string name="ob_vin_count_zero">0 / 17</string>
+    <string name="ob_vin_hint">输入 17 位车架号</string>
+    <string name="ob_vin_desc">车架号 VIN 输入框，17 位大写字母和数字</string>
+    <string name="ob_vin_helper_empty">字母和数字自动转大写，只保留 17 位</string>
+    <string name="ob_vin_helper_remaining">还差 %1$d 位 · 字母和数字自动转大写</string>
+    <string name="ob_vin_helper_valid">17 位，齐了 · 点「下一步 · 挑车型」</string>
+    <string name="ob_vin_error_empty">还没有填 VIN。请在行驶证或前挡风玻璃左下角找到 17 位车架号。</string>
+    <string name="ob_vin_error_short">VIN 还差 %1$d 位，凑够 17 位才能继续。再核对一下行驶证上的车架号。</string>
+    <string name="ob_vin_error_invalid">这串 VIN 不太对：需要 17 位字母或数字。请核对后再试。</string>
+    <string name="ob_privacy_title">VIN 只查官方接口</string>
+    <string name="ob_privacy_body">VIN 只用于向官方 OTA 查询页发起查询，保存在本机，不上传到我们的服务器。</string>
+    <string name="ob_help_title">VIN 在哪找？</string>
+    <string name="ob_help_1_title">比亚迪 App 车辆信息</string>
+    <string name="ob_help_1_body">打开比亚迪 App，通常在「我的 → 车辆信息」里能看到车架号 VIN（不同版本入口略有差异）。</string>
+    <string name="ob_help_2_title">行驶证</string>
+    <string name="ob_help_2_body">翻开机动车行驶证，在「车辆识别代号」一栏就是 17 位 VIN。</string>
+    <string name="ob_help_3_title">前挡风玻璃左下角</string>
+    <string name="ob_help_3_body">站在车外，看驾驶侧前挡风玻璃角落的 VIN 铭牌。</string>
+    <string name="ob_next_pick_model">下一步 · 挑车型</string>
+
+    <!-- ============================================================ -->
+    <!-- 第 2 步：挑车型（批次卡片由代码动态渲染）                         -->
+    <!-- ============================================================ -->
+
+    <string name="ob_s1_kicker">第 2 步 · 挑车型</string>
+    <string name="ob_s1_title">对号入座，\n等你的那一批。</string>
+    <string name="ob_s1_subtitle">34 款车型按批次和品牌排好了。批次选错，倒计时就不准——慢慢挑，别着急。</string>
+    <string name="ob_rule_tip_title">先说规则</string>
+    <string name="ob_rule_tip_body">计划日 00:00 起算；计划日前不足 10 天的提前推送也算新版本，提前满 10 天或更早的记录算旧版本。第二、三批按每月 25 日 00:00 估算，非官方精确时刻。</string>
+    <string name="ob_batch_plan_prefix">计划开闸</string>
+    <string name="ob_batch_plan_value">%1$s 00:00</string>
+    <string name="ob_batch_count">%1$d 款</string>
+    <string name="ob_batch_pill_on">官方已开启</string>
+    <string name="ob_batch_pill_est">按每月 25 日估算</string>
+    <string name="ob_batch_estimated_note">按每月 25 日 00:00 估算，非官方精确时刻</string>
+    <string name="ob_brand_group">%1$s · %2$d 款</string>
+    <string name="ob_chip_cd_selected">%1$s，%2$s，%3$s，已选中</string>
+    <string name="ob_chip_cd_unselected">%1$s，%2$s，%3$s，未选中</string>
+    <string name="ob_summary_none">还没选车型 · 34 款都在下面，慢慢挑</string>
+    <string name="ob_summary_selected">已选 · %1$s</string>
+    <string name="ob_summary_detail">%1$s · %2$s 开闸</string>
+    <string name="ob_summary_detail_est">%1$s · %2$s 开闸（按每月 25 日估算）</string>
+    <string name="ob_next_confirm">下一步 · 确认入列</string>
+    <string name="ob_error_pick_model">还没选车型。先在下面挑一辆，再点下一步。</string>
+
+    <!-- ============================================================ -->
+    <!-- 第 3 步：确认入列                                              -->
+    <!-- ============================================================ -->
+
+    <string name="ob_s2_kicker">第 3 步 · 核对入列</string>
+    <string name="ob_s2_title">最后核对一遍，\n然后开始等。</string>
+    <string name="ob_s2_subtitle">信息没错的话，就把它交给雷达。之后每一轮查询，都会按这个批次和计划日来判定。</string>
+    <string name="ob_s2_title_edit">改好之后，\n重新排队。</string>
+    <string name="ob_s2_subtitle_edit">修改后会重新判断推送状态；旧车的查询缓存与确认状态会清空。</string>
+    <string name="ob_confirm_label_car">你的车</string>
+    <string name="ob_confirm_label_plan">批次与计划开闸</string>
+    <string name="ob_confirm_label_vin">VIN · 车架号</string>
+    <string name="ob_confirm_batch_on">%1$s · 官方已开启</string>
+    <string name="ob_confirm_batch_est">%1$s · 按每月 25 日估算</string>
+    <string name="ob_confirm_plan_note_on">%1$s官方已开启 · 计划日 00:00 起算，提前不足 10 天也算新版本</string>
+    <string name="ob_confirm_plan_note_est">按每月 25 日 00:00 估算，非官方精确时刻；提前不足 10 天也算新版本</string>
+    <string name="ob_confirm_vin_hint">和行驶证逐位核对。绑定后只保存在本机，不上传到我们的服务器。</string>
+    <string name="ob_rule_card_title">旧版本不算推送</string>
+    <string name="ob_rule_card_body">查到升级记录先看日期：计划日前不足 10 天的提前推送也算新版本；提前满 10 天或更早的记录算旧版本，不庆祝。</string>
+    <string name="ob_rule_card_extra">日期缺失或读不懂？保守算还没推。最终以官方 App、车机通知和 4S 店信息为准。</string>
+    <string name="ob_countdown_label">倒计时预告</string>
+    <string name="ob_countdown_label_note">按本机时间估算</string>
+    <string name="ob_countdown_waiting">距开闸还剩约 %1$d 天</string>
+    <string name="ob_countdown_window_open">预计窗口已到，接下来是排队时间</string>
+    <string name="ob_countdown_sub_waiting">计划开闸 %1$s · 非官方承诺，可能提前、延后或取消</string>
+    <string name="ob_countdown_sub_open_on">计划开闸 %1$s · 官方已开启；没查到新版本，就继续排队</string>
+    <string name="ob_countdown_sub_open">计划开闸 %1$s · 窗口已到也不代表立刻能推，查到新版本才会庆祝</string>
+    <string name="ob_confirm_footnote">入列后，雷达会按你设定的周期去官方门口张望。所有判定只是按规则机械比对，最终以官方为准。</string>
+    <string name="ob_car_note">下一步是车机模式设置：悬浮窗和自启动都可跳过，不影响基本查询。</string>
+    <string name="ob_primary_phone">开始蹲守 OTA</string>
+    <string name="ob_primary_car">绑定完成 · 去开启车机模式</string>
+    <string name="ob_primary_car_dashboard">开始值守 · 去车机主控台</string>
+    <string name="ob_primary_edit">保存并返回</string>
+    <string name="ob_binding">正在写入本机…</string>
+    <string name="ob_bind_error">没能保存这辆车：VIN 或车型校验未通过。请返回上一步核对后再试。</string>
+    <string name="ob_bind_error_exception">没能保存这辆车：本机存储写入失败。请稍后再试。</string>
+    <string name="ob_bind_error_no_vin">VIN 不完整，无法绑定。请返回第 1 步检查 VIN。</string>
+    <string name="ob_bind_error_no_model">还没选车型，无法绑定。请返回第 2 步挑一辆。</string>
+</resources>

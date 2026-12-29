@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootAgreement"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/agree_bg"
+    android:paddingBottom="6dp">
+
+    <!-- 顶栏：门禁模式无返回；回顾模式显示返回箭头。 -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/page_max_width">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_t_icon_button"
+            android:contentDescription="@string/common_back"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/agree_ic_back"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTopWordmark"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.06"
+                android:text="@string/brand_wordmark"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/tvTopLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.12"
+                android:text="@string/agree_top_label_gate"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTopVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_t_pill"
+            android:fontFamily="monospace"
+            android:paddingStart="10dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="5dp"
+            android:text="@string/agree_top_version"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 协议全文：直接呈现可滚动内容，而不是只放一个链接。 -->
+    <ScrollView
+        android:id="@+id/scrollAgreement"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="10dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottomDock"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintWidth_max="@dimen/page_max_width">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:id="@+id/tvHeroKicker"
+                style="@style/TextAppearance.Tuileme.Onboarding.Kicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/agree_kicker" />
+
+            <TextView
+                android:id="@+id/tvHeroTitle"
+                style="@style/TextAppearance.Tuileme.Onboarding.Hero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/agree_title" />
+
+            <TextView
+                android:id="@+id/tvHeroSubtitle"
+                style="@style/TextAppearance.Tuileme.Onboarding.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/agree_subtitle" />
+
+            <TextView
+                android:id="@+id/tvHeroMetaVersion"
+                style="@style/TextAppearance.Tuileme.Mono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/agree_meta_version"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tvHeroMetaAuthor"
+                style="@style/TextAppearance.Tuileme.Mono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/agree_meta_author"
+                android:textColor="@color/text_muted" />
+
+            <!-- 显著声明：非官方。 -->
+            <LinearLayout
+                android:id="@+id/officialCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_t_card_amber"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/agree_ic_info" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvOfficialTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-bold"
+                        android:lineSpacingExtra="3dp"
+                        android:text="@string/official_notice"
+                        android:textColor="@color/amber_soft"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tvOfficialDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:lineSpacingExtra="4dp"
+                        android:text="@string/agree_official_detail"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvScrollHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.06"
+                android:text="@string/agree_scroll_hint"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvReviewNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/agree_callout"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:text="@string/agree_review_note"
+                android:textColor="@color/amber_soft"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/TextAppearance.Tuileme.Onboarding.SectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/agree_sections_label" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:background="@color/stroke" />
+
+                <TextView
+                    android:id="@+id/tvSectionsMeta"
+                    style="@style/TextAppearance.Tuileme.Onboarding.SectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_muted" />
+            </LinearLayout>
+
+            <!-- 正文由 AgreementActivity 解析 res/raw/agreement.txt 动态构建，阅读列居中限宽。 -->
+            <com.androidlab.tuileme.ui.MaxWidthFrameLayout
+                android:id="@+id/readingColumn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+
+                <LinearLayout
+                    android:id="@+id/llSections"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </com.androidlab.tuileme.ui.MaxWidthFrameLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 固定底栏：滚动区域止于底栏上方，不遮挡正文；底栏自身带留白。 -->
+    <LinearLayout
+        android:id="@+id/bottomDock"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/agree_bg_dock"
+        android:orientation="vertical"
+        android:padding="14dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/page_max_width">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbAgree"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/agree_bg_check_row"
+            android:fontFamily="sans-serif-medium"
+            android:lineSpacingExtra="3dp"
+            android:minHeight="56dp"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp"
+            android:text="@string/agree_checkbox"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            app:useMaterialThemeColors="true" />
+
+        <FrameLayout
+            android:id="@+id/agreePrimaryHolder"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAgree"
+                style="@style/Widget.Tuileme.Onboarding.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.42"
+                android:enabled="false"
+                android:text="@string/agree_primary"
+                app:icon="@drawable/ob_ic_arrow_right"
+                app:iconGravity="textEnd"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/amber_ink" />
+
+            <!-- 未勾选时按钮 disabled；这一层承接点击并给出 Toast，避免「点了没反应」。 -->
+            <View
+                android:id="@+id/btnAgreeGuard"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/agree_bg_guard"
+                android:clickable="true"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDecline"
+            style="@style/Widget.Tuileme.Onboarding.DeclineButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/agree_decline" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

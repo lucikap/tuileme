@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon 背景层（V2「BYD × OTA」）：
+     深墨底（@color/ic_launcher_background = #0B0E14）
+     + 左中琥珀雷达余光（托住 OTA 暖白大字）
+     + 右上电光蓝推送光（托住 BYD 胶囊与蓝点）
+     + 左下冷光补平衡 + 轻暗角。
+     108dp 画布只有中央 72dp 可见；光斑中心有意放在可见区 / 可见区边缘。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1) 深墨基底（token：@color/ic_launcher_background = #0B0E14） -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ic_launcher_background" />
+        </shape>
+    </item>
+
+    <!-- 2) 左中琥珀余光（OTA 背后，中心约 (0.27w, 0.56h)） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.27"
+                android:centerY="0.56"
+                android:gradientRadius="78%p"
+                android:startColor="#55F6C453"
+                android:centerColor="#1FF6C453"
+                android:endColor="#00F6C453" />
+        </shape>
+    </item>
+
+    <!-- 3) 右上电光蓝推送光（BYD 胶囊 / 蓝点背后，中心约 (0.80w, 0.24h)） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.80"
+                android:centerY="0.24"
+                android:gradientRadius="60%p"
+                android:startColor="#4F3DABFF"
+                android:centerColor="#1A3DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+
+    <!-- 4) 左下冷光，补足深墨底另一侧的色温 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.08"
+                android:centerY="0.94"
+                android:gradientRadius="56%p"
+                android:startColor="#333DABFF"
+                android:centerColor="#123DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+
+    <!-- 5) 轻暗角，让中央字标更聚光 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="80%p"
+                android:startColor="#00000000"
+                android:centerColor="#00000000"
+                android:endColor="#59000000" />
+        </shape>
+    </item>
+</layer-list>

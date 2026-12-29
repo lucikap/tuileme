@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 眼别彩蛋页背景：深墨基底 + 右上琥珀光晕（C 派）+ 左下电蓝余辉（B 派）。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#11141D"
+                android:centerColor="#0A0D14"
+                android:endColor="#07090D"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item
+        android:width="500dp"
+        android:height="500dp"
+        android:gravity="top|end">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50%p"
+                android:startColor="#4DF6C453"
+                android:centerColor="#1AF6C453"
+                android:endColor="#00F6C453" />
+        </shape>
+    </item>
+    <item
+        android:width="460dp"
+        android:height="460dp"
+        android:gravity="bottom|start">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50%p"
+                android:startColor="#383DABFF"
+                android:centerColor="#143DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+</layer-list>

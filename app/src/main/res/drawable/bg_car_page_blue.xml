@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 确认推送后的蓝态底：整体切蓝，但保留深墨的克制 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#07101A"
+                android:centerColor="#081420"
+                android:endColor="#0A1119" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.02"
+                android:centerY="0.10"
+                android:gradientRadius="760dp"
+                android:startColor="#383DABFF"
+                android:centerColor="#143DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.96"
+                android:centerY="0.04"
+                android:gradientRadius="900dp"
+                android:startColor="#7046B4FF"
+                android:centerColor="#243DABFF"
+                android:endColor="#003DABFF" />
+        </shape>
+    </item>
+</layer-list>

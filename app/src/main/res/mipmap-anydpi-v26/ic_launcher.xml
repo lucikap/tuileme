@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动器图标（minSdk 26 起全部走 adaptive；V2「BYD × OTA」）：
+     深墨渐变底（@drawable/ic_launcher_background，引用 @color/ic_launcher_background）
+     + 432px 透明前景（drawable-nodpi/ic_launcher_foreground.png）：
+       顶部电光蓝 BYD 胶囊 + 中央暖白/琥珀超大 OTA + 琥珀雷达环 + 上下翻页箭头 + 电光蓝推送点；
+     + Android 13+ 主题图标用的纯白 monochrome 矢量（含 BYD / OTA 字形轮廓 + 环 + 箭头 + 点）。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>
